@@ -1,0 +1,102 @@
+<!doctype html>
+<!-- Plays a recording of record.py. With ?title it is the link preview site/share.gif, without it the picture in the README of the program. -->
+<html lang="en">
+    <meta charset="utf-8" />
+    <title>Link preview</title>
+    <link rel="stylesheet" href="/style.css" />
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+        h1 {
+            margin: 0;
+            font-size: 76px;
+            line-height: 1.1;
+        }
+        h1 span {
+            display: inline-block;
+            padding: 0 24px 6px 20px;
+        }
+        pre {
+            flex: 1;
+            margin: 0;
+            padding: 12px 0 0 var(--pad);
+            font-variant-ligatures: none;
+        }
+        .reverse {
+            background: var(--tone, var(--light));
+            color: #000;
+        }
+        .reverse.dim {
+            background: var(--dim);
+        }
+        .green {
+            --tone: var(--green);
+        }
+        .yellow {
+            --tone: var(--yellow);
+        }
+        .blue {
+            --tone: var(--blue);
+        }
+        .cyan {
+            --tone: var(--cyan);
+        }
+        .magenta {
+            --tone: var(--magenta);
+        }
+        .red {
+            --tone: var(--red);
+        }
+        footer {
+            display: block;
+            margin: 0;
+            border: 0;
+            padding: 8px 20px;
+            background: var(--magenta);
+            color: #000;
+            font:
+                700 22px/1.3 Mono,
+                monospace;
+        }
+        footer span {
+            margin-left: 1.5ch;
+            font-weight: 400;
+        }
+    </style>
+    <body>
+        <h1><span>Simple Project Tracker</span></h1>
+        <pre></pre>
+        <footer></footer>
+    </body>
+    <script type="module">
+        const query = new URLSearchParams(location.search);
+        const screens = await (await fetch(query.get('play'))).json();
+        const [title, pre, bar] = ['h1', 'pre', 'footer'].map((at) => document.querySelector(at));
+        if (!query.has('title')) title.remove();
+        const columns = screens[0].rows[0].reduce((sum, [text]) => sum + text.length, 0);
+        // A letter of the font is half as wide as it is high
+        const size = innerWidth / ((columns + 1) / 2);
+        pre.style.setProperty('--pad', `${size / 4}px`);
+        const room = innerHeight - (query.has('title') ? title.offsetHeight : 0) - 45 - 20;
+        Object.assign(pre.style, { fontSize: `${size}px`, lineHeight: `${Math.floor(room / screens[0].rows.length)}px` });
+        await document.fonts.load('400 20px Mono', 'a▾↑←');
+        await document.fonts.load('700 20px Mono', 'a▾↑←');
+
+        let shown;
+        window.duration = screens.reduce((sum, { seconds }) => sum + seconds * 1000, 0);
+        window.seek = (ms) => {
+            let left = ms % window.duration;
+            const screen = screens.find(({ seconds }) => (left -= seconds * 1000) < 0) ?? screens.at(-1);
+            if (screen === shown) return;
+            shown = screen;
+            pre.replaceChildren(...screen.rows.flatMap((row) => [...row.map(([text, look]) => Object.assign(document.createElement('span'), { textContent: text, className: look })), '\n']));
+            bar.replaceChildren(screen.key, Object.assign(document.createElement('span'), { textContent: screen.what }));
+        };
+        window.seek(0);
+    </script>
+</html>

@@ -1,0 +1,27 @@
+# Simple Project Tracker
+
+> Free command-line program for Linux, macOS and Windows that finds every git project in a folder, sorts them by the newest work and keeps a status, a note and todos for each.
+
+The commands are `t` and `tracker`. `t init FOLDER` scans a folder and lists its git repositories, `t NAME st STATUS` sets a status, `t NAME sn NOTE` sets a note, and `t td add TODO n @NAME` adds a todo about a project. `t undo` takes the last change back. A bare `t` prints the list, or opens a browser in the terminal when `output.browser` is on. A daemon can repeat the scan in the background. The database is one JSON file that several computers can share through a synced folder. It needs Python 3.11 or newer and is released under the MIT licence by MattFor.
+
+## Pages
+
+- [Home](https://tracker.mattfor.com/): The browser on eight sample projects, commands with their real output, and installation.
+
+## Install
+
+- PyPI: `pipx install simple-project-tracker` or `uv tool install simple-project-tracker`
+- Homebrew: `brew install MattFor/tap/simple-project-tracker`
+- Scoop: `scoop bucket add mattfor https://github.com/MattFor/scoop-bucket`, then `scoop install simple-project-tracker`
+- [Latest release](https://github.com/MattFor/simple-project-tracker/releases/latest): `.deb`, `.rpm` and a Windows zip that needs no Python
+
+## Documentation
+
+- [Guide](https://github.com/MattFor/simple-project-tracker/blob/master/docs/guide.md): Commands, selectors, todos, several machines and settings.
+- [Changelog](https://github.com/MattFor/simple-project-tracker/blob/master/CHANGELOG.md): What each version changed.
+
+## Source
+
+- [Program on GitHub](https://github.com/MattFor/simple-project-tracker): Python source code, tests and issues.
+- [Program on Codeberg](https://codeberg.org/MattFor/simple-project-tracker): Mirror.
+- [Website on GitHub](https://github.com/MattFor/tracker.mattfor.com): Source of this site.

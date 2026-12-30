@@ -1,0 +1,7 @@
+
+.idea
+.vscode
+*.swp
+*~
+.ruff_cache/
+__pycache__/

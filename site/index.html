@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta name="color-scheme" content="dark" />
+        <meta name="theme-color" content="#ff5c93" />
+        <title>Simple Project Tracker: projects and todos in the terminal</title>
+        <meta
+            name="description"
+            content="Free command-line project tracker for Linux, macOS and Windows. Finds every git project in a folder, sorts them by the newest work and keeps statuses, notes and todos."
+        />
+        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+        <link rel="canonical" href="https://tracker.mattfor.com/" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Simple Project Tracker" />
+        <meta property="og:locale" content="en_GB" />
+        <meta property="og:title" content="Simple Project Tracker" />
+        <meta
+            property="og:description"
+            content="Finds every project in a folder, puts the newest work first and keeps a status, a note and todos for each. In the terminal, on Linux, macOS and Windows."
+        />
+        <meta property="og:image" content="https://tracker.mattfor.com/share.gif" />
+        <meta property="og:image:type" content="image/gif" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="A list of projects in a dark terminal: one gets the status review, a new todo is linked to another, and a search leaves the web projects" />
+        <meta property="og:url" content="https://tracker.mattfor.com/" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Simple Project Tracker" />
+        <meta
+            name="twitter:description"
+            content="Finds every project in a folder, puts the newest work first and keeps a status, a note and todos for each. In the terminal, on Linux, macOS and Windows."
+        />
+        <meta name="twitter:image" content="https://tracker.mattfor.com/share.gif" />
+        <meta name="twitter:image:alt" content="A list of projects in a dark terminal: one gets the status review, a new todo is linked to another, and a search leaves the web projects" />
+        <link rel="alternate" type="application/json+oembed" href="https://tracker.mattfor.com/oembed.json" title="Simple Project Tracker" />
+        <link rel="icon" href="/favicon.ico" sizes="48x48" />
+        <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="preload" href="/font/mono-700.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href="/font/mono-400.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="stylesheet" href="/style.css" />
+        <script type="module" src="/main.js"></script>
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "WebSite",
+                        "@id": "https://tracker.mattfor.com/#website",
+                        "name": "Simple Project Tracker",
+                        "url": "https://tracker.mattfor.com/",
+                        "inLanguage": "en",
+                        "author": { "@type": "Person", "@id": "https://mattfor.com/#person", "name": "MattFor", "url": "https://mattfor.com/" }
+                    },
+                    {
+                        "@type": "SoftwareApplication",
+                        "@id": "https://tracker.mattfor.com/#software",
+                        "name": "Simple Project Tracker",
+                        "alternateName": ["simple-project-tracker", "tracker"],
+                        "url": "https://tracker.mattfor.com/",
+                        "downloadUrl": "https://github.com/MattFor/simple-project-tracker/releases/latest",
+                        "applicationCategory": "DeveloperApplication",
+                        "operatingSystem": "Linux, macOS, Windows",
+                        "softwareRequirements": "Python 3.11 or newer",
+                        "description": "Command-line project tracker. Finds every git project in a folder, sorts them by the newest work and keeps statuses, notes and todos.",
+                        "image": "https://tracker.mattfor.com/share.gif",
+                        "isAccessibleForFree": true,
+                        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+                        "license": "https://opensource.org/license/mit",
+                        "sameAs": ["https://github.com/MattFor/simple-project-tracker", "https://codeberg.org/MattFor/simple-project-tracker", "https://pypi.org/project/simple-project-tracker/"],
+                        "author": { "@type": "Person", "@id": "https://mattfor.com/#person", "name": "MattFor", "url": "https://mattfor.com/" },
+                        "featureList": [
+                            "Finds every git project in a folder",
+                            "Statuses and notes in free words, with colours",
+                            "Todos that point at a project with @name",
+                            "A browser in the terminal with keys for every change",
+                            "One database for several computers, with merged conflicts"
+                        ]
+                    }
+                ]
+            }
+        </script>
+    </head>
+    <body>
+        <header>
+            <nav aria-label="Main">
+                <a href="#install">Install</a>
+                <a href="https://github.com/MattFor/simple-project-tracker/blob/master/docs/guide.md">Guide</a>
+                <a href="https://github.com/MattFor/simple-project-tracker">GitHub</a>
+                <a class="kofi" href="https://ko-fi.com/mattfor"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M11.351 2.715c-2.7 0-4.986.025-6.83.26C2.078 3.285 0 5.154 0 8.61c0 3.506.182 6.13 1.585 8.493 1.584 2.701 4.233 4.182 7.662 4.182h.83c4.209 0 6.494-2.234 7.637-4a9.5 9.5 0 0 0 1.091-2.338C21.792 14.688 24 12.22 24 9.208v-.415c0-3.247-2.13-5.507-5.792-5.87-1.558-.156-2.65-.208-6.857-.208m0 1.947c4.208 0 5.09.052 6.571.182 2.624.311 4.13 1.584 4.13 4v.39c0 2.156-1.792 3.844-3.87 3.844h-.935l-.156.649c-.208 1.013-.597 1.818-1.039 2.546-.909 1.428-2.545 3.064-5.922 3.064h-.805c-2.571 0-4.831-.883-6.078-3.195-1.09-2-1.298-4.155-1.298-7.506 0-2.181.857-3.402 3.012-3.714 1.533-.233 3.559-.26 6.39-.26m6.547 2.287c-.416 0-.65.234-.65.546v2.935c0 .311.234.545.65.545 1.324 0 2.051-.754 2.051-2s-.727-2.026-2.052-2.026m-10.39.182c-1.818 0-3.013 1.48-3.013 3.142 0 1.533.858 2.857 1.949 3.897.727.701 1.87 1.429 2.649 1.896a1.47 1.47 0 0 0 1.507 0c.78-.467 1.922-1.195 2.623-1.896 1.117-1.039 1.974-2.364 1.974-3.897 0-1.662-1.247-3.142-3.039-3.142-1.065 0-1.792.545-2.338 1.298-.493-.753-1.246-1.298-2.312-1.298"
+                        />
+                    </svg>
+                    Support on Ko-fi</a
+                >
+            </nav>
+            <h1><span>Simple Project Tracker</span></h1>
+            <div class="intro">
+                <p>It finds every project in a folder and puts the newest work first. Each project has a status, a note and todos. A free terminal program for Linux, macOS and Windows.</p>
+                <div class="get">
+                    <p class="command"><code>pipx install simple-project-tracker</code><button type="button" data-copy="pipx install simple-project-tracker">Copy</button></p>
+                    <p><a href="#install">Homebrew, Scoop, .deb, .rpm and Windows zip</a></p>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="term" aria-labelledby="browser">
+                <h2 class="away" id="browser">The browser in the terminal, on eight sample projects</h2>
+                <p class="head">
+                    <!-- head --><span class="badge">tracker</span><span><b>8</b> projects</span><span class="green">active 2</span><span>review 1</span><span class="yellow">todo 1</span><span class="yellow">planned 1</span><span class="blue">paused 1</span><span class="cyan">done 1</span><span class="red">blocked 1</span><!-- /head -->
+                </p>
+                <div class="body">
+                    <div class="tree" tabindex="0" role="tree" aria-labelledby="browser" aria-describedby="about" aria-activedescendant="row-9">
+                        <!-- tree --><div class="row d0" id="row-0" role="treeitem" aria-level="1" aria-selected="false" aria-expanded="true"><span class="mark dim">▾</span><span class="folder">~/projects</span><span class="dim">8</span></div><div class="row d1" id="row-1" role="treeitem" aria-level="2" aria-selected="false" aria-expanded="true"><span class="mark dim">▾</span><span class="folder">cpp</span><span class="dim">1</span></div><div class="row d2" id="row-2" role="treeitem" aria-level="3" aria-selected="false"><span class="name">sudoku-solver</span><span class="status yellow">todo</span><span class="age fresh">16h ago</span></div><div class="row d1" id="row-3" role="treeitem" aria-level="2" aria-selected="false" aria-expanded="true"><span class="mark dim">▾</span><span class="folder">go</span><span class="dim">1</span></div><div class="row d2" id="row-4" role="treeitem" aria-level="3" aria-selected="false"><span class="name">budget-cli</span><span class="status red">blocked</span><span class="age yellow">2w ago</span></div><div class="row d1" id="row-5" role="treeitem" aria-level="2" aria-selected="false" aria-expanded="true"><span class="mark dim">▾</span><span class="folder">python</span><span class="dim">2</span></div><div class="row d2" id="row-6" role="treeitem" aria-level="3" aria-selected="false"><span class="name">weather-api</span><span class="status green">active</span><span class="age fresh">7m ago</span></div><div class="row d2" id="row-7" role="treeitem" aria-level="3" aria-selected="false"><span class="name">lsystem-plants</span><span class="status yellow">planned</span><span class="age green">2d ago</span></div><div class="row d1" id="row-8" role="treeitem" aria-level="2" aria-selected="false" aria-expanded="true"><span class="mark dim">▾</span><span class="folder">rust</span><span class="dim">2</span></div><div class="row d2" id="row-9" role="treeitem" aria-level="3" aria-selected="true"><span class="name">pixel-editor</span><span class="status green">active</span><span class="age fresh">40m ago</span></div><div class="row d2" id="row-10" role="treeitem" aria-level="3" aria-selected="false"><span class="name">chess-engine</span><span class="status blue">paused</span><span class="age green">4d ago</span></div><div class="row d1" id="row-11" role="treeitem" aria-level="2" aria-selected="false" aria-expanded="true"><span class="mark dim">▾</span><span class="folder">web</span><span class="dim">2</span></div><div class="row d2" id="row-12" role="treeitem" aria-level="3" aria-selected="false"><span class="name">dev-blog</span><span class="status ">review</span><span class="age fresh">2h ago</span></div><div class="row d2" id="row-13" role="treeitem" aria-level="3" aria-selected="false"><span class="name">markdown-slides</span><span class="status cyan">done</span><span class="age yellow">1w ago</span></div><!-- /tree -->
+                    </div>
+                    <div class="pane" role="group" aria-label="Details" tabindex="-1">
+                        <!-- pane --><h3>pixel-editor #6</h3><h3>Tracking</h3><p><span class="dim">Status</span><span class="green">active</span></p><p><span class="dim">Last touched</span><span>40m ago</span></p><h3>Location</h3><p><span class="dim">Path</span><span>~/projects/rust/pixel-editor</span></p><p><span class="dim">Size</span><span>21.2 KiB</span></p><p><span class="dim">Files</span><span>3</span></p><h3>Project</h3><p><span class="dim">Language</span><span>Rust</span></p><p><span class="dim">Version</span><span>0.3.1</span></p><h3>Git</h3><p><span class="dim">Commits</span><span>27</span></p><p><span class="dim">Last commit</span><span>add5ed9 Fill by scanline</span></p><p><span class="dim">Working tree</span><span class="yellow">1 modified</span></p><h3>Todos</h3><p><span class="dim">#2</span><span class="yellow">profile the flood fill</span></p><!-- /pane -->
+                    </div>
+                </div>
+                <div class="foot" role="status"><b>↑ ↓</b> move <b>← →</b> fold <b>enter</b> open <b>?</b> every key</div>
+                <div class="keys">
+                    <button type="button" data-key="p"><b>p</b> status</button>
+                    <button type="button" data-key="i"><b>i</b> note</button>
+                    <button type="button" data-key="n"><b>n</b> new todo</button>
+                    <button type="button" data-key="Tab"><b>tab</b> todos</button>
+                    <button type="button" data-key="x"><b>x</b> done</button>
+                    <button type="button" data-key="u"><b>u</b> undo</button>
+                    <button type="button" data-key="/"><b>/</b> search</button>
+                    <button type="button" data-key="f"><b>f</b> one status</button>
+                    <button type="button" data-key="t"><b>t</b> flat</button>
+                    <button type="button" data-key="?"><b>?</b> help</button>
+                    <button type="button" data-key="q"><b>q</b> back</button>
+                </div>
+                <p class="about" id="about">The browser of the program, on eight sample projects. Click the list and use the keys, or tap a line and the buttons.</p>
+            </section>
+
+            <section class="step green">
+                <div class="bar">
+                    <h2>One scan finds the projects</h2>
+                    <code>t init ~/projects</code>
+                </div>
+                <div class="text">
+                    <p>Every git repository under the folder goes on the list, at any depth. A project that moved keeps its entry.</p>
+                    <p>The time is the last real edit: <code>node_modules</code>, <code>.git</code> and build folders do not count. A daemon can repeat the scan every minute.</p>
+                </div>
+                <pre tabindex="0" data-run="t init ~/projects">scanning /home/me/projects...
+added 8 projects, 8 tracked
+  <span class="dim">1</span> | <span class="dim">8</span> | <span class="bold">weather-api    </span> | <span class="dim">unknown</span> | <span class="dim">7m ago </span>
+  <span class="dim">2</span> | <span class="dim">6</span> | <span class="bold">pixel-editor   </span> | <span class="dim">unknown</span> | <span class="dim">40m ago</span>
+  <span class="dim">3</span> | <span class="dim">4</span> | <span class="bold">dev-blog       </span> | <span class="dim">unknown</span> | <span class="dim">2h ago </span>
+  <span class="dim">4</span> | <span class="dim">2</span> | <span class="bold">sudoku-solver  </span> | <span class="dim">unknown</span> | <span class="dim">16h ago</span>
+  <span class="dim">5</span> | <span class="dim">7</span> | <span class="bold">lsystem-plants </span> | <span class="dim">unknown</span> | <span class="dim">2d ago </span>
+  <span class="dim">6</span> | <span class="dim">5</span> | <span class="bold">chess-engine   </span> | <span class="dim">unknown</span> | <span class="dim">4d ago </span>
+  <span class="dim">7</span> | <span class="dim">3</span> | <span class="bold">markdown-slides</span> | <span class="dim">unknown</span> | <span class="dim">1w ago </span>
+  <span class="dim">8</span> | <span class="dim">1</span> | <span class="bold">budget-cli     </span> | <span class="dim">unknown</span> | <span class="dim">2w ago </span></pre>
+            </section>
+
+            <section class="step yellow">
+                <div class="bar">
+                    <h2>Any word is a status</h2>
+                    <code>t weather-api st review</code>
+                </div>
+                <div class="text">
+                    <p><code>review</code>, <code>blocked</code>, <code>someday</code>: the words are free, and each can have its own colour.</p>
+                    <p>The start of a name is enough. Short forms run together, so <code>t pix sn</code> sets the note of pixel-editor. <code>t undo</code> takes the last change back.</p>
+                </div>
+                <pre
+                    tabindex="0"
+                    data-run="t weather-api st review&#10;t pix sn waits for a faster brush&#10;t undo"
+                >edited <span class="dim">1</span> | <span class="dim">8</span> | <span class="bold">weather-api</span> | review | <span class="dim">7m ago</span>
+  status: <span class="dim">unknown</span> -&gt; review
+
+<span class="dim">~ $</span> <span class="bold">t pix sn waits for a faster brush</span>
+edited <span class="dim">2</span> | <span class="dim">6</span> | <span class="bold">pixel-editor</span> | <span class="green">active</span> | <span class="dim">40m ago</span>
+  note: <span class="dim">""</span> -&gt; waits for a faster brush
+
+<span class="dim">~ $</span> <span class="bold">t undo</span>
+undone, 8 projects tracked
+  <span class="dim">1 changed back</span>
+  <span class="dim">undo again to put it back</span></pre>
+            </section>
+
+            <section class="step blue">
+                <div class="bar">
+                    <h2>The newest work is on top</h2>
+                    <code>t ls</code>
+                </div>
+                <div class="text">
+                    <p>A bare <code>t</code> prints the same list, or opens the browser when <code>output.browser</code> is on.</p>
+                    <p><code>t ls s:active</code> leaves one status, <code>t ls api</code> searches. Columns, colours, sorting and filters are settings.</p>
+                </div>
+                <pre tabindex="0" data-run="t ls"><span class="bold">TID | ID | NAME            | STATUS  | LAST TOUCHED | NOTE</span>
+<span class="dim">--- | -- | --------------- | ------- | ------------ | ---------------------------------</span>
+<span class="dim">1  </span> | <span class="dim">8 </span> | <span class="bold">weather-api    </span> | review  | <span class="dim">7m ago      </span>
+<span class="dim">2  </span> | <span class="dim">6 </span> | <span class="bold">pixel-editor   </span> | <span class="green">active </span> | <span class="dim">40m ago     </span>
+<span class="dim">3  </span> | <span class="dim">4 </span> | <span class="bold">dev-blog       </span> | review  | <span class="dim">2h ago      </span>
+<span class="dim">4  </span> | <span class="dim">2 </span> | <span class="bold">sudoku-solver  </span> | <span class="yellow">todo   </span> | <span class="dim">16h ago     </span>
+<span class="dim">5  </span> | <span class="dim">7 </span> | <span class="bold">lsystem-plants </span> | <span class="yellow">planned</span> | <span class="dim">2d ago      </span>
+<span class="dim">6  </span> | <span class="dim">5 </span> | <span class="bold">chess-engine   </span> | <span class="blue">paused </span> | <span class="dim">4d ago      </span> | <span class="dim">stuck on en passant</span>
+<span class="dim">7  </span> | <span class="dim">3 </span> | <span class="bold">markdown-slides</span> | <span class="cyan">done   </span> | <span class="dim">1w ago      </span>
+<span class="dim">8  </span> | <span class="dim">1 </span> | <span class="bold">budget-cli     </span> | <span class="red">blocked</span> | <span class="dim">2w ago      </span> | <span class="dim">waiting for the bank's new format</span></pre>
+            </section>
+
+            <section class="step cyan">
+                <div class="bar">
+                    <h2>A todo knows its project</h2>
+                    <code>t td add cache the forecast n @weather-api</code>
+                </div>
+                <div class="text">
+                    <p><code>@name</code> in a note links a todo to a project. The todo shows the project in the colour of its status, and the project lists the todo.</p>
+                    <p>Todos have statuses, notes and an undo of their own.</p>
+                </div>
+                <pre
+                    tabindex="0"
+                    data-run="t td add cache the forecast n @weather-api&#10;t td"
+                >added <span class="dim">5</span> | <span class="dim">5</span> | <span class="bold">cache the forecast</span> | <span class="dim">now</span>
+
+<span class="dim">~ $</span> <span class="bold">t td</span>
+<span class="bold">TID | ID | NAME                   | STATUS | CREATED | NOTE</span>
+<span class="dim">--- | -- | ---------------------- | ------ | ------- | ---------------------------</span>
+<span class="dim">1  </span> | <span class="dim">1 </span> | <span class="bold">write the changelog   </span> |        | <span class="dim">now    </span> | <span class="dim">for weather-api#8:1</span>
+<span class="dim">2  </span> | <span class="dim">2 </span> | <span class="bold">profile the flood fill</span> |        | <span class="dim">now    </span> | <span class="green">pixel-editor#6:2</span><span class="dim">, 4k canvas</span>
+<span class="dim">3  </span> | <span class="dim">3 </span> | <span class="bold">renew the domain      </span> |        | <span class="dim">now    </span>
+<span class="dim">4  </span> | <span class="dim">4 </span> | <span class="bold">back up the blog      </span> | doing  | <span class="dim">now    </span> | <span class="dim">dev-blog#4:3</span>
+<span class="dim">5  </span> | <span class="dim">5 </span> | <span class="bold">cache the forecast    </span> |        | <span class="dim">now    </span> | <span class="dim">weather-api#8:1</span></pre>
+            </section>
+
+            <section class="step magenta">
+                <div class="bar">
+                    <h2>Everything about one project</h2>
+                    <code>t weather-api</code>
+                </div>
+                <div class="text">
+                    <p>The size, language and version, the state of git, the note and the open todos.</p>
+                    <p><code>t path</code> prints only the folder, for <code>cd</code> and for scripts.</p>
+                </div>
+                <pre tabindex="0" data-run="t weather-api&#10;cd &quot;$(t path weather-api)&quot; &amp;&amp; pwd"><span class="bold">weather-api</span> <span class="dim">#8</span>
+<span class="dim">-------------------------------</span>
+
+<span class="bold">Tracking</span>
+  <span class="dim">ID              </span>8
+  <span class="dim">TID             </span>1
+  <span class="dim">Status          </span>review
+  <span class="dim">Last touched    </span>2026-12-30 17:27:37  <span class="dim">(7m ago)</span>
+  <span class="dim">Last used       </span>2026-12-30 17:34:40  <span class="dim">(now)</span>
+  <span class="dim">Uses            </span>4
+  <span class="dim">First seen      </span>2026-12-30 17:34:38  <span class="dim">(now)</span>
+
+<span class="bold">Location</span>
+  <span class="dim">Path            </span>/home/me/projects/python/weather-api
+  <span class="dim">Exists          </span><span class="green">yes</span>
+  <span class="dim">Size            </span>10.7 KiB
+  <span class="dim">Files           </span>3
+  <span class="dim">Directories     </span>1
+
+<span class="bold">Project</span>
+  <span class="dim">Language        </span>Python
+  <span class="dim">Version         </span>1.2.0
+  <span class="dim">Package         </span>weather-api
+  <span class="dim">Manifest        </span>pyproject.toml
+
+<span class="bold">Git</span>
+  <span class="dim">Branch          </span>master
+  <span class="dim">Remote          </span>none
+  <span class="dim">Commits         </span>34
+  <span class="dim">Last commit     </span>db16a1b Answer with the next 48 hours  <span class="dim">(7 minutes ago)</span>
+  <span class="dim">Working tree    </span><span class="green">clean</span>
+
+<span class="bold">Todos</span>
+  <span class="dim">#1              </span><span class="yellow">write the changelog</span>
+  <span class="dim">#5              </span><span class="yellow">cache the forecast</span>
+
+<span class="dim">~ $</span> <span class="bold">cd "$(t path weather-api)" &amp;&amp; pwd</span>
+/home/me/projects/python/weather-api</pre>
+            </section>
+
+            <section class="step red">
+                <div class="bar">
+                    <h2>One list on every computer</h2>
+                    <code>t mv db ~/Dropbox/tracker.json</code>
+                </div>
+                <div class="text">
+                    <p>The database is one JSON file. In a synced folder, every computer reads and writes the same list. Two saves that collide are merged.</p>
+                    <p><code>t doctor</code> finds what a move or a rename left behind, and <code>t fix</code> repairs it.</p>
+                </div>
+                <pre tabindex="0" data-run="t mv db ~/Dropbox/tracker.json&#10;t doctor">moved the database to /home/me/Dropbox/tracker.json
+<span class="dim">        data.json.undo came along</span>
+<span class="dim">database.file = /home/me/Dropbox/tracker.json</span>
+<span class="dim">saved to /home/me/.config/tracker/settings.toml</span>
+
+<span class="dim">~ $</span> <span class="bold">t doctor</span>
+<span class="bold">Database</span>
+  file        /home/me/Dropbox/tracker.json
+  projects    8
+  machine     6796a0faac3b
+  portable    on
+  roots       <span class="dim">home only</span>
+
+<span class="green">nothing to repair</span></pre>
+            </section>
+
+            <section class="step white" id="install">
+                <div class="bar">
+                    <h2>Install</h2>
+                    <code>pipx install simple-project-tracker</code>
+                </div>
+                <div class="text">
+                    <p>Python 3.11 or newer, and no other package on Linux and macOS. The Windows zip needs no Python.</p>
+                    <p>
+                        <a href="https://github.com/MattFor/simple-project-tracker/blob/master/docs/guide.md">The guide</a> has every command, selector and setting. <code>t help</code> and
+                        <code>man tracker</code> have them too.
+                    </p>
+                </div>
+                <dl>
+                    <dt>Python</dt>
+                    <dd><code>pipx install simple-project-tracker</code><button type="button" data-copy="pipx install simple-project-tracker">Copy</button></dd>
+                    <dd><code>uv tool install simple-project-tracker</code><button type="button" data-copy="uv tool install simple-project-tracker">Copy</button></dd>
+                    <dt>macOS, Linux</dt>
+                    <dd><code>brew install MattFor/tap/simple-project-tracker</code><button type="button" data-copy="brew install MattFor/tap/simple-project-tracker">Copy</button></dd>
+                    <dt>Windows</dt>
+                    <dd>
+                        <code>scoop bucket add mattfor https://github.com/MattFor/scoop-bucket</code
+                        ><button type="button" data-copy="scoop bucket add mattfor https://github.com/MattFor/scoop-bucket">Copy</button>
+                    </dd>
+                    <dd><code>scoop install simple-project-tracker</code><button type="button" data-copy="scoop install simple-project-tracker">Copy</button></dd>
+                    <dt>Files</dt>
+                    <dd><a href="https://github.com/MattFor/simple-project-tracker/releases/latest">.deb, .rpm and Windows zip of the latest release</a></dd>
+                </dl>
+            </section>
+        </main>
+
+        <footer>
+            <p>Free under the MIT licence. Made by <a href="https://mattfor.com/">MattFor</a>.</p>
+            <nav aria-label="Project">
+                <a href="https://github.com/MattFor/simple-project-tracker">GitHub</a>
+                <a href="https://codeberg.org/MattFor/simple-project-tracker">Codeberg</a>
+                <a href="https://pypi.org/project/simple-project-tracker/">PyPI</a>
+                <a href="https://github.com/MattFor/simple-project-tracker/blob/master/CHANGELOG.md">Changelog</a>
+                <a href="https://github.com/MattFor/simple-project-tracker/issues">Issues</a>
+            </nav>
+        </footer>
+    </body>
+</html>
