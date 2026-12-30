@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { Browser, counts, head, pane, tree } from '../site/browser.js';
+import { AGENT, started } from '../site/shell.js';
 
 const page = readFileSync(join(import.meta.dirname, '../site/index.html'), 'utf8');
 
@@ -21,18 +22,22 @@ function press(b, keys) {
 const names = (b) => b.rows().map((row) => row.key);
 
 test('the page has the first screen without a script', () => {
-    const b = new Browser();
+    const { b } = started();
     for (const [name, text] of Object.entries({ head: head(b), tree: tree(b), pane: pane(b) }))
         assert.ok(page.includes(`<!-- ${name} -->${text}<!-- /${name} -->`), `run python3 share/build.py: ${name}`);
 });
 
-test('each command of the page has an answer, and none is an error', () => {
-    const answers = [...page.matchAll(/data-run="([^"]*)"[^>]*>(.*?)<\/pre>/gs)];
+test('each command of the page has an answer, and an error only where the page shows one', () => {
+    const answers = [...page.matchAll(/(data-error\s+)?data-run="([^"]*)"[^>]*>(.*?)<\/pre>/gs)];
     assert.equal(answers.length, page.split('data-run=').length - 1);
-    for (const [, command, answer] of answers) {
+    for (const [, error, command, answer] of answers) {
         assert.ok(answer.length > 40, command);
-        assert.doesNotMatch(answer, /\[(ERROR|WARNING)\]|Traceback/, command);
+        assert.equal(/\[(ERROR|WARNING)\]|Traceback/.test(answer), Boolean(error), command);
     }
+});
+
+test('the agent of the page and the agent of the shell do the same', () => {
+    assert.ok(page.includes(`data-run="${AGENT.join('&#10;')}"`));
 });
 
 test('the tree folds, and the cursor goes to the folder', () => {

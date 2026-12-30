@@ -1,12 +1,22 @@
 # Simple Project Tracker
 
-> Free command-line program for Linux, macOS and Windows that finds every git project in a folder, sorts them by the newest work and keeps a status, a note and todos for each.
+> Free command-line program for Linux, macOS and Windows that finds every git project in a folder, sorts them by the newest work and keeps a status, a note and todos for each. People and coding agents run the same commands on the same list.
 
 The commands are `t` and `tracker`. `t init FOLDER` scans a folder and lists its git repositories, `t NAME st STATUS` sets a status, `t NAME sn NOTE` sets a note, and `t td add TODO n @NAME` adds a todo about a project. `t undo` takes the last change back. A bare `t` prints the list, or opens a browser in the terminal when `output.browser` is on. A daemon can repeat the scan in the background. The database is one JSON file that several computers can share through a synced folder. It needs Python 3.11 or newer and is released under the MIT licence by MattFor.
 
+## For agents
+
+- Install the skill: `npx skills add MattFor/agent-skills --skill tracker`. It is one file: [SKILL.md](https://github.com/MattFor/agent-skills/blob/master/skills/tracker/SKILL.md).
+- Look first: `tracker list all` prints every project, `tracker todo` every todo, `tracker PROJECT` the details of one project. `tracker help COMMAND` explains a command.
+- Change: `tracker PROJECT status WORD`, `tracker PROJECT note TEXT`, `tracker todo add TODO n @PROJECT`, `tracker todo TODO done`.
+- PROJECT and TODO are a name, a part of a name, `i:ID` (permanent) or `t:ROW` (the row in the last list). A name that fits several entries changes nothing: the answer lists them with their IDs.
+- The exit code is 0 after a success and 1 after an error or a refusal. A pipe gets plain text without colours. `NO_COLOR` turns the colours off elsewhere.
+- Without a terminal, a command that can remove several entries stops until it gets `--yes`. Ask the user before that.
+- `tracker undo` takes the last change to the projects back, `tracker todo undo` the last change to the todos. A second undo puts it back.
+
 ## Pages
 
-- [Home](https://tracker.mattfor.com/): The browser on eight sample projects, commands with their real output, and installation.
+- [Home](https://tracker.mattfor.com/): A working shell and the browser on eight sample projects, what an agent gets, a manual page and installation.
 
 ## Install
 

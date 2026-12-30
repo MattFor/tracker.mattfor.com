@@ -5,13 +5,15 @@
 
 The website of [Simple Project Tracker](https://github.com/MattFor/simple-project-tracker), a terminal program that keeps the status, notes and todos of every project in a folder: [tracker.mattfor.com](https://tracker.mattfor.com).
 
-![The page in use: a project gets the status review, a new todo is linked to another project, the todo list opens, and the page scrolls through commands with their output](docs/images/showcase.gif)
+![The page in use: a shell and an agent beside each other, commands with their answers, the browser of the program, and the parts for agents and the manual page](docs/images/showcase.gif)
 
 ## Features
 
-- The browser of the program runs in the page, on eight sample projects, with the same keys
-- Every command on the page shows what the program really printed
-- Headings look like the selected row of the program, with the command in the colour of a status
+- A shell that works: the commands of the program answer on eight sample projects, with Tab completion and history
+- The browser of the program on the same list, with the same keys
+- An agent beside the shell, and a part with all that an agent needs: skill, exit codes, plain output, undo
+- Real output only: a test compares the shell with recorded answers of the program
+- One font in one size, as in a terminal. The program fits its tables to the width of the pane, on a phone too
 - No cookie, no tracker, no request to another host. Plain HTML, CSS and one script
 - Open to every search engine, AI crawler and archive: `robots.txt`, `sitemap.xml`, `llms.txt` and JSON-LD
 
@@ -29,9 +31,11 @@ The files in `site/` are served as they are.
 git clone https://github.com/MattFor/tracker.mattfor.com
 cd tracker.mattfor.com
 python3 -m http.server 8000 --bind 127.0.0.1 -d site   # view at http://127.0.0.1:8000
-node --test test/*.test.mjs                            # check the browser, links, metadata and pictures
-TRACKER=~/simple-project-tracker python3 share/build.py   # run the commands of the page again
+node --test test/*.test.mjs                            # check the shell, browser, links, metadata and pictures
+TRACKER=~/simple-project-tracker python3 share/build.py   # run the commands of the page and of the tests again
 ```
+
+`site/shell.js` is the part of the command line that the page has. `test/session.txt` lists the commands that it must answer like the program, and `test/answers.json` has the real answers.
 
 `share/sandbox.py` makes the sample projects in a throwaway home folder and runs the program there.
 

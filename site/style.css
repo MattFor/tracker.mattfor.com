@@ -33,12 +33,6 @@
     src: url('/font/arrows-700.woff2') format('woff2');
     unicode-range: U+2191, U+2193;
 }
-@font-face {
-    font-family: Text;
-    src: url('/font/text-400.woff2') format('woff2');
-    font-display: swap;
-}
-
 :root {
     color-scheme: dark;
     --back: #0c0c0d;
@@ -53,9 +47,8 @@
     --blue: #6fb1ff;
     --cyan: #48d1cc;
     --red: #ff6f61;
-    --white: #f3f3ee;
-    --edge: clamp(16px, 3.2vw, 64px);
-    --left: clamp(18rem, 34vw, 38rem);
+    /* a row of the terminal */
+    --row: 1.5rem;
 }
 
 * {
@@ -63,37 +56,24 @@
     margin: 0;
 }
 
+/* One font in one size: everything stands on the rows and columns of a terminal */
 html {
-    scroll-padding-top: 4rem;
+    font:
+        400 clamp(0.875rem, 0.5rem + 0.6vw, 1.5rem) / 1.5 Mono,
+        ui-monospace,
+        monospace;
+    font-variant-ligatures: none;
     background: var(--back);
     color: var(--fore);
+    scroll-padding-top: 0;
     -webkit-text-size-adjust: 100%;
 }
-
 body {
-    font:
-        400 1.125rem/1.55 Text,
-        system-ui,
-        sans-serif;
+    padding-bottom: calc(var(--row) * 2);
 }
-
-code,
-pre,
-kbd,
-button,
-input,
-h1,
-h2,
-nav,
-.term,
-dt {
-    font-family: Mono, ui-monospace, monospace;
+:is(h1, h2, h3, code, pre, button, input) {
+    font: inherit;
     font-variant-ligatures: none;
-}
-
-code {
-    font-size: inherit;
-    color: var(--light);
 }
 
 a {
@@ -107,17 +87,15 @@ a:hover {
 }
 
 :focus-visible {
-    outline: 2px solid var(--light);
-    outline-offset: 2px;
+    outline: 1px solid var(--magenta);
+    outline-offset: 1px;
 }
 
 button {
     border: 0;
-    padding: 0.3em 0.7em;
+    padding: 0 1ch;
     background: var(--shade);
-    color: var(--fore);
-    font-size: 1rem;
-    line-height: 1.5;
+    color: var(--light);
     cursor: pointer;
 }
 button:hover {
@@ -125,6 +103,9 @@ button:hover {
     color: #000;
 }
 
+[hidden] {
+    display: none !important;
+}
 .away {
     position: absolute;
     width: 1px;
@@ -135,8 +116,13 @@ button:hover {
 
 /* the colours of the program */
 .bold,
-b {
+b,
+h1,
+h3 {
     font-weight: 700;
+    color: var(--light);
+}
+code {
     color: var(--light);
 }
 .dim {
@@ -165,113 +151,204 @@ b {
     color: var(--red);
 }
 
-header {
-    padding: 0 var(--edge) 1.6rem;
-}
-nav {
+/* the status bar of the window manager is the menu */
+.bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 2;
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem 1.8rem;
-    font-size: 1.05rem;
+    overflow-x: auto;
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--shade);
+    white-space: nowrap;
+    scrollbar-width: none;
 }
-header nav {
-    padding: 0.8rem 0 1.1rem;
+.bar > b {
+    padding: 0.2rem 2ch;
+    background: var(--magenta);
+    color: #000;
 }
-nav a {
+.bar a {
     display: inline-block;
-    padding: 0.3rem 0;
+    padding: 0.2rem 1ch;
+    color: var(--fore);
     text-decoration: none;
 }
-nav a:hover {
-    text-decoration: underline;
+.bar a:hover {
+    background: var(--light);
+    color: #000;
 }
-.kofi {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5em;
+.bar a[aria-current='true'] {
+    background: var(--back);
+    color: var(--light);
+    font-weight: 700;
+}
+.bar a:focus-visible {
+    outline-offset: -2px;
+}
+.bar > span {
     margin-left: auto;
-    color: var(--magenta);
+    padding-right: 1ch;
 }
 .kofi svg {
     width: 1.25em;
+    margin-right: 0.2em;
+    vertical-align: -0.28em;
+    fill: var(--magenta);
+}
+.kofi:hover svg {
     fill: currentColor;
 }
 
-/* the badge at the top left of the program */
-h1 {
-    margin-left: calc(var(--edge) * -1);
-    font-size: clamp(2rem, 7.4vw, 8.5rem);
-    line-height: 1.12;
-    letter-spacing: -0.02em;
+/* a pane has its name in its upper border */
+.pane {
+    padding: 0 2ch var(--row);
 }
-h1 span {
-    padding: 0 0.32em 0.04em var(--edge);
-    background: var(--magenta);
-    color: #000;
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
-}
-.intro {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 1.4rem 4rem;
-    align-items: start;
-    padding-top: 1.7rem;
-}
-.intro > p {
-    max-width: 40em;
-    font-size: 1.3rem;
-    line-height: 1.5;
-}
-.get p + p {
-    margin-top: 0.5rem;
-    font-size: 1rem;
-}
-.command {
+h2 {
     display: flex;
+    gap: 1ch;
+    align-items: center;
+    margin: 0 -2ch;
+    color: var(--dim);
 }
-.command code {
+h2::before,
+h2::after {
+    content: '';
+    width: 2ch;
+    border-top: 1px solid var(--dim);
+}
+h2::after {
     flex: 1;
-    padding: 0.35em 0.8em;
-    border: 1px solid var(--dim);
-    border-right: 0;
-    font-size: 1.2rem;
-    overflow-wrap: anywhere;
 }
-.command button {
-    background: var(--light);
-    color: #000;
-    min-width: 5.5em;
+.pane:focus-within > h2 {
+    color: var(--magenta);
 }
-.command button:hover {
-    background: var(--magenta);
+.pane:focus-within > h2::before,
+.pane:focus-within > h2::after {
+    border-color: var(--magenta);
 }
-
-/* the program */
-.term {
-    font-size: clamp(0.95rem, 0.55rem + 0.75vw, 1.4rem);
-    line-height: 1.55;
+.pane p {
+    max-width: 92ch;
 }
-.head {
-    display: flex;
-    gap: 0 1.6ch;
-    padding: 0 var(--edge) 0.3rem 0;
-    white-space: nowrap;
-    overflow: hidden;
+.pane p + p {
+    margin-top: var(--row);
 }
-.head .badge {
-    padding: 0 1ch 0 var(--edge);
+h1 {
+    margin-bottom: var(--row);
+}
+h1 span,
+.badge {
+    padding: 0 1ch;
     background: var(--magenta);
     color: #000;
     font-weight: 700;
 }
+pre {
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--shade) transparent;
+}
+.command {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 2ch;
+    align-items: start;
+}
+.command > :is(code, pre) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* 0: a shell and an agent */
+.panes {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    height: calc(100svh - var(--row) - 0.4rem);
+    min-height: calc(var(--row) * 20);
+}
+.panes .pane {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding-bottom: 0;
+}
+.agent {
+    border-left: 1px solid var(--dim);
+}
+.scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-top: calc(var(--row) / 2);
+    scrollbar-width: thin;
+    scrollbar-color: var(--shade) transparent;
+}
+.shell .command {
+    margin-top: var(--row);
+}
+.log {
+    outline: 0;
+}
+.prompt label {
+    display: flex;
+    gap: 1ch;
+}
+.prompt input,
+.ask input {
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: none;
+    color: var(--light);
+    font-weight: 700;
+    caret-color: var(--light);
+    caret-shape: block;
+    outline: 0;
+}
+.prompt input {
+    flex: 1;
+    min-width: 0;
+}
+/* a terminal without the focus shows its cursor as a frame */
+.prompt input:not(:focus) {
+    background: linear-gradient(var(--light) 0 0) 0 50% / 1ch 1.2em no-repeat;
+}
+.prompt input:not(:focus, :placeholder-shown) {
+    background: none;
+}
+.try {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--row) / 4) 1ch;
+    padding: calc(var(--row) / 2) 0;
+}
+.agent pre {
+    margin: var(--row) 0;
+    white-space: pre-wrap;
+}
+
+/* 1: the browser of the program */
+.term {
+    margin-top: var(--row);
+}
+.head {
+    display: flex;
+    gap: 0 1.6ch;
+    margin-top: var(--row);
+    white-space: nowrap;
+    overflow: hidden;
+}
+.term .head {
+    max-width: none;
+}
 .body {
     display: grid;
     grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    height: calc(15 * 1.55em);
+    height: calc(var(--row) * 16);
+    margin: 0 -2ch;
 }
 .tree,
-.pane {
+.side {
     overflow: auto;
     scrollbar-width: thin;
     scrollbar-color: var(--shade) transparent;
@@ -282,7 +359,7 @@ h1 span {
 .row {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 11ch 9ch;
-    padding-left: var(--edge);
+    padding-left: 2ch;
     cursor: default;
     white-space: pre;
 }
@@ -291,10 +368,10 @@ h1 span {
     gap: 1ch;
 }
 .d1 {
-    padding-left: calc(var(--edge) + 2ch);
+    padding-left: 4ch;
 }
 .d2 {
-    padding-left: calc(var(--edge) + 6ch);
+    padding-left: 8ch;
 }
 .name {
     overflow: hidden;
@@ -327,14 +404,11 @@ h1 span {
 .row[aria-selected='true'] .at {
     color: #444;
 }
-.row[aria-selected='true'] :is(.status, .age) {
-    background: currentColor;
-}
+/* (the background takes the colour of the cell, and the letters turn black) */
 .row[aria-selected='true'] .status {
     margin-left: -1ch;
     padding-left: 1ch;
 }
-/* (the background takes the colour of the cell, and the letters turn black) */
 .row[aria-selected='true'] :is(.status, .age).green {
     background: var(--green);
 }
@@ -353,33 +427,31 @@ h1 span {
 .row[aria-selected='true'] .status.red {
     background: var(--red);
 }
-.row[aria-selected='true'] .status:not(.green, .yellow, .blue, .cyan, .red) {
-    background: none;
-}
 .tree:focus-visible .row[aria-selected='true'] {
-    outline: 2px solid var(--magenta);
-    outline-offset: -2px;
+    outline: 1px solid var(--magenta);
+    outline-offset: -1px;
 }
 .tree > p {
-    padding-left: var(--edge);
-}
-.pane {
-    padding: 0 var(--edge) 0 3ch;
-    border-left: 1px solid var(--shade);
-}
-.pane h3 {
-    font-size: inherit;
-    color: var(--light);
-}
-.pane p {
-    display: grid;
-    grid-template-columns: 15ch minmax(0, 1fr);
     padding-left: 2ch;
 }
-.pane p:has(> :first-child:empty) {
+.side {
+    padding: 0 2ch;
+    border-left: 1px solid var(--shade);
+}
+.side p {
+    display: grid;
+    grid-template-columns: 15ch minmax(0, 1fr);
+    max-width: none;
+    margin: 0;
+    padding-left: 2ch;
+}
+.side p + p {
+    margin: 0;
+}
+.side p:has(> :first-child:empty) {
     display: block;
 }
-.pane p > :last-child {
+.side p > :last-child {
     overflow-wrap: anywhere;
 }
 .reading .body {
@@ -388,19 +460,19 @@ h1 span {
 .reading .tree {
     display: none;
 }
-.reading .pane {
-    padding-left: var(--edge);
+.reading .side {
     border: 0;
 }
-.reading .pane p {
+.reading .side p {
     grid-template-columns: 20ch minmax(0, 1fr);
 }
 .foot {
-    min-height: calc(1.55em + 1.1rem);
-    padding: 0.7rem var(--edge) 0.4rem;
+    min-height: var(--row);
+    margin: calc(var(--row) / 2) 0;
     color: var(--dim);
 }
-.foot b {
+.foot b,
+.keys b {
     color: var(--yellow);
 }
 .foot b:not(:first-child) {
@@ -409,8 +481,7 @@ h1 span {
 .ask {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.3rem 1.2ch;
-    align-items: baseline;
+    gap: 0 1.2ch;
 }
 .ask label {
     color: var(--yellow);
@@ -419,187 +490,146 @@ h1 span {
 }
 .ask input {
     width: 24ch;
-    border: 0;
-    padding: 0;
-    background: none;
-    color: var(--light);
-    font-size: inherit;
-    font-weight: 700;
-    caret-shape: block;
-    outline: 0;
-}
-.ask button {
-    padding: 0 0.6ch;
-    font-size: inherit;
 }
 .keys {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem;
-    padding: 0 var(--edge);
-}
-.keys button b {
-    color: var(--yellow);
+    gap: calc(var(--row) / 4) 1ch;
 }
 .keys button:hover b {
     color: inherit;
 }
-.about {
-    padding: 0.8rem var(--edge) 0;
-    font:
-        1rem/1.5 Text,
-        system-ui,
-        sans-serif;
-    color: var(--dim);
+
+/* 2: what an agent gets */
+#agents,
+#man,
+#install {
+    margin-top: var(--row);
+}
+.fact {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 0 4ch;
+    padding-top: var(--row);
 }
 
-/* a heading is a selected row: the name, then a cell in the colour of a status */
-.step {
-    --tone: var(--fore);
+/* 3: a manual page: names at the left edge, their text further in */
+.ends {
+    display: flex;
+    justify-content: space-between;
+    margin-top: var(--row);
+}
+#man .ends,
+#man > :not(h2, h3) {
+    max-width: 120ch;
+}
+#man h3 {
+    margin-top: var(--row);
+}
+#man > h3 + * {
+    margin-left: 7ch;
+}
+#man div p + p {
+    margin-top: 0;
+}
+#man pre {
+    margin: var(--row) 0;
+}
+dl {
     display: grid;
-    grid-template-columns: var(--left) minmax(0, 1fr);
-    color: inherit;
-    margin-top: 4.5rem;
-}
-.step.green {
-    --tone: var(--green);
-}
-.step.yellow {
-    --tone: var(--yellow);
-}
-.step.blue {
-    --tone: var(--blue);
-}
-.step.cyan {
-    --tone: var(--cyan);
-}
-.step.magenta {
-    --tone: var(--magenta);
-}
-.step.red {
-    --tone: var(--red);
-}
-.step.white {
-    --tone: var(--white);
-}
-.bar {
-    position: sticky;
-    top: 0;
-    z-index: 1;
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: subgrid;
-    background: var(--tone);
-    color: #000;
-    font-size: clamp(1.15rem, 0.9rem + 0.65vw, 1.6rem);
-    line-height: 1.3;
-}
-.bar h2 {
-    padding: 0.35em 1rem 0.35em var(--edge);
-    background: var(--light);
-    font-size: inherit;
-}
-.bar code {
-    padding: 0.35em var(--edge) 0.35em 1.5rem;
-    color: #000;
-    overflow-wrap: anywhere;
-}
-.text {
-    position: sticky;
-    top: 3rem;
-    align-self: start;
-    padding: 1.4rem 2.5rem 0 var(--edge);
-}
-.text p + p {
-    margin-top: 0.8rem;
-}
-.step pre,
-.step dl {
-    padding: 1.4rem var(--edge) 0.4rem 1.5rem;
-    font-size: clamp(0.9rem, 0.7rem + 0.45vw, 1.15rem);
-    line-height: 1.5;
-    overflow-x: auto;
-    scrollbar-width: thin;
-    scrollbar-color: var(--shade) transparent;
+    grid-template-columns: 30ch minmax(0, 1fr);
 }
 dt {
-    color: var(--dim);
-}
-dt:not(:first-child) {
-    margin-top: 1.2rem;
+    grid-column: 1;
 }
 dd {
-    display: flex;
-    align-items: baseline;
-    gap: 1ch;
-    padding-top: 0.35rem;
+    grid-column: 2;
 }
-dd code {
-    overflow-wrap: anywhere;
+
+/* 4, and the page for a wrong address */
+main.pane {
+    padding-top: var(--row);
 }
-dd button {
-    margin-left: auto;
-    min-width: 5.5em;
+#install dl {
+    margin-top: var(--row);
+    grid-template-columns: 16ch minmax(0, 1fr);
+    gap: calc(var(--row) / 3) 0;
+}
+#install dt {
+    color: var(--dim);
 }
 
 footer {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.6rem 3rem;
+    gap: 0 4ch;
     justify-content: space-between;
-    align-items: baseline;
-    margin-top: 5rem;
-    padding: 1.4rem var(--edge) 2rem;
-    border-top: 1px solid var(--shade);
+    padding: var(--row) 2ch;
+    border-top: 1px solid var(--dim);
+}
+footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 2ch;
 }
 
-@media (max-width: 860px) {
-    .intro,
-    .step,
-    .body {
+@media (max-width: 960px) {
+    .bar > b,
+    .bar > span {
+        display: none;
+    }
+    .panes,
+    .body,
+    .fact {
         grid-template-columns: minmax(0, 1fr);
     }
-    .bar {
-        grid-template-columns: minmax(0, 1fr);
+    .panes {
+        height: auto;
     }
-    .bar code,
-    .step pre,
-    .step dl {
-        padding-left: var(--edge);
+    .panes .shell {
+        max-height: calc(100svh - var(--row) - 0.4rem);
     }
-    .bar code {
-        font-size: 1rem;
+    .agent {
+        margin-top: var(--row);
+        border: 0;
     }
-    .text {
-        position: static;
-        padding-right: var(--edge);
+    .fact {
+        gap: calc(var(--row) / 2) 0;
     }
-    .term:not(.reading) .pane {
+    .term:not(.reading) .side {
         display: none;
     }
     .row {
         grid-template-columns: minmax(0, 1fr) 9ch 8ch;
     }
     .d2 {
-        padding-left: calc(var(--edge) + 4ch);
+        padding-left: 6ch;
     }
-    .step {
-        margin-top: 3.2rem;
+    #man > h3 + * {
+        margin-left: 2ch;
     }
-    header nav {
-        gap: 0.4rem 1rem;
-        font-size: 1rem;
+}
+@media (max-width: 620px) {
+    dl,
+    #install dl {
+        grid-template-columns: minmax(0, 1fr);
     }
-    .command code {
-        padding: 0.5em 0.6em;
-        font-size: 0.9rem;
+    dd {
+        grid-column: 1;
     }
-    .command button {
-        min-width: 4.4em;
-        padding: 0.3em;
-        font-size: 0.9rem;
+    #man dd {
+        padding: 0 0 calc(var(--row) / 2) 4ch;
     }
-    .get p + p {
-        margin-top: 0.7rem;
+    /* a long line goes on in the next row, but a table does not break */
+    pre:not([data-run*='rust']) {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+    /* a finger needs more room than a pointer */
+    :is(.try, .keys, .command) button {
+        padding: 0.3rem 1ch;
+    }
+    .bar a {
+        padding: 0.55rem 0.9ch;
     }
 }

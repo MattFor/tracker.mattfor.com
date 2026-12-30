@@ -167,9 +167,10 @@ class Shell:
 	def __init__(self, home: Path):
 		self.home = home
 		(home / ".local/bin").mkdir(parents=True)
-		launcher = home / ".local/bin/t"
-		launcher.write_text("#!/bin/sh\nexec python3 /opt/tracker/main.py \"$@\"\n")
-		launcher.chmod(0o755)
+		for name in "t", "tracker":
+			launcher = home / ".local/bin" / name
+			launcher.write_text("#!/bin/sh\nexec python3 /opt/tracker/main.py \"$@\"\n")
+			launcher.chmod(0o755)
 
 	def argv(self, command: str) -> list[str]:
 		inside = {

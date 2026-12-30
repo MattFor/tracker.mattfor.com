@@ -17,7 +17,7 @@ const TODOS = [
     ['back up the blog', 'doing', '@dev-blog']
 ];
 // display.status_colours, as the program ships them
-const COLOURS = {
+export const COLOURS = {
     green: 'current active',
     yellow: 'todo planned',
     magenta: 'review-needed',
@@ -294,8 +294,8 @@ const HELP = [
     ['q', 'back']
 ];
 
-const esc = (text) => String(text).replace(/[&<>"]/g, (sign) => `&#${sign.charCodeAt()};`);
-const span = (cls, text) => `<span${cls && ` class="${cls}"`}>${esc(text)}</span>`;
+export const esc = (text) => String(text).replace(/[&<>"]/g, (sign) => `&#${sign.charCodeAt()};`);
+export const span = (cls, text) => `<span${cls && ` class="${cls}"`}>${esc(text)}</span>`;
 
 /** The line at the top: how many projects or todos, and each status with its number. */
 export function head(b) {

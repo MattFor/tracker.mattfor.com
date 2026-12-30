@@ -1,0 +1,590 @@
+[
+  {
+    "columns": 100,
+    "command": "t ls",
+    "out": "<span class=\"bold\">TID | ID | NAME            | STATUS  | LAST TOUCHED | NOTE</span>\n<span class=\"dim\">--- | -- | --------------- | ------- | ------------ | ---------------------------------</span>\n<span class=\"dim\">1  </span> | <span class=\"dim\">8 </span> | <span class=\"bold\">weather-api    </span> | <span class=\"green\">active </span> | <span class=\"dim\">7m ago      </span>\n<span class=\"dim\">2  </span> | <span class=\"dim\">6 </span> | <span class=\"bold\">pixel-editor   </span> | <span class=\"green\">active </span> | <span class=\"dim\">40m ago     </span>\n<span class=\"dim\">3  </span> | <span class=\"dim\">4 </span> | <span class=\"bold\">dev-blog       </span> | review  | <span class=\"dim\">2h ago      </span>\n<span class=\"dim\">4  </span> | <span class=\"dim\">2 </span> | <span class=\"bold\">sudoku-solver  </span> | <span class=\"yellow\">todo   </span> | <span class=\"dim\">16h ago     </span>\n<span class=\"dim\">5  </span> | <span class=\"dim\">7 </span> | <span class=\"bold\">lsystem-plants </span> | <span class=\"yellow\">planned</span> | <span class=\"dim\">2d ago      </span>\n<span class=\"dim\">6  </span> | <span class=\"dim\">5 </span> | <span class=\"bold\">chess-engine   </span> | <span class=\"blue\">paused </span> | <span class=\"dim\">4d ago      </span> | <span class=\"dim\">stuck on en passant</span>\n<span class=\"dim\">7  </span> | <span class=\"dim\">3 </span> | <span class=\"bold\">markdown-slides</span> | <span class=\"cyan\">done   </span> | <span class=\"dim\">1w ago      </span>\n<span class=\"dim\">8  </span> | <span class=\"dim\">1 </span> | <span class=\"bold\">budget-cli     </span> | <span class=\"red\">blocked</span> | <span class=\"dim\">2w ago      </span> | <span class=\"dim\">waiting for the bank's new format</span>",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "tracker todo flood done",
+    "out": "edited <span class=\"dim\">2</span> | <span class=\"dim\">2</span> | <span class=\"dim\">profile the flood fill</span> | <span class=\"cyan\">done</span> | <span class=\"dim\">now</span>\n  status: <span class=\"dim\">todo</span> -&gt; done",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "tracker pixel-editor status review",
+    "out": "edited <span class=\"dim\">2</span> | <span class=\"dim\">6</span> | <span class=\"bold\">pixel-editor</span> | review | <span class=\"dim\">40m ago</span>\n  status: <span class=\"dim\">active</span> -&gt; review",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "tracker todo add write the release notes n @pixel-editor",
+    "out": "added <span class=\"dim\">5</span> | <span class=\"dim\">5</span> | <span class=\"bold\">write the release notes</span> | <span class=\"dim\">now</span>",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t ls",
+    "out": "<span class=\"bold\">TID | ID | NAME            | STATUS  | LAST TOUCHED | NOTE</span>\n<span class=\"dim\">--- | -- | --------------- | ------- | ------------ | ---------------------------------</span>\n<span class=\"dim\">1  </span> | <span class=\"dim\">8 </span> | <span class=\"bold\">weather-api    </span> | <span class=\"green\">active </span> | <span class=\"dim\">7m ago      </span>\n<span class=\"dim\">2  </span> | <span class=\"dim\">6 </span> | <span class=\"bold\">pixel-editor   </span> | review  | <span class=\"dim\">40m ago     </span>\n<span class=\"dim\">3  </span> | <span class=\"dim\">4 </span> | <span class=\"bold\">dev-blog       </span> | review  | <span class=\"dim\">2h ago      </span>\n<span class=\"dim\">4  </span> | <span class=\"dim\">2 </span> | <span class=\"bold\">sudoku-solver  </span> | <span class=\"yellow\">todo   </span> | <span class=\"dim\">16h ago     </span>\n<span class=\"dim\">5  </span> | <span class=\"dim\">7 </span> | <span class=\"bold\">lsystem-plants </span> | <span class=\"yellow\">planned</span> | <span class=\"dim\">2d ago      </span>\n<span class=\"dim\">6  </span> | <span class=\"dim\">5 </span> | <span class=\"bold\">chess-engine   </span> | <span class=\"blue\">paused </span> | <span class=\"dim\">4d ago      </span> | <span class=\"dim\">stuck on en passant</span>\n<span class=\"dim\">7  </span> | <span class=\"dim\">3 </span> | <span class=\"bold\">markdown-slides</span> | <span class=\"cyan\">done   </span> | <span class=\"dim\">1w ago      </span>\n<span class=\"dim\">8  </span> | <span class=\"dim\">1 </span> | <span class=\"bold\">budget-cli     </span> | <span class=\"red\">blocked</span> | <span class=\"dim\">2w ago      </span> | <span class=\"dim\">waiting for the bank's new format</span>",
+    "code": 0
+  },
+  {
+    "columns": 46,
+    "command": "t ls",
+    "out": "<span class=\"bold\">TID | ID | NAME       | STATUS  | LAST TOUCHED</span>\n<span class=\"dim\">--- | -- | ---------- | ------- | ------------</span>\n<span class=\"dim\">1  </span> | <span class=\"dim\">8 </span> | <span class=\"bold\">weather...</span> | <span class=\"green\">active </span> | <span class=\"dim\">7m ago      </span>\n<span class=\"dim\">2  </span> | <span class=\"dim\">6 </span> | <span class=\"bold\">pixel-e...</span> | review  | <span class=\"dim\">40m ago     </span>\n<span class=\"dim\">3  </span> | <span class=\"dim\">4 </span> | <span class=\"bold\">dev-blog  </span> | review  | <span class=\"dim\">2h ago      </span>\n<span class=\"dim\">4  </span> | <span class=\"dim\">2 </span> | <span class=\"bold\">sudoku-...</span> | <span class=\"yellow\">todo   </span> | <span class=\"dim\">16h ago     </span>\n<span class=\"dim\">5  </span> | <span class=\"dim\">7 </span> | <span class=\"bold\">lsystem...</span> | <span class=\"yellow\">planned</span> | <span class=\"dim\">2d ago      </span>\n<span class=\"dim\">6  </span> | <span class=\"dim\">5 </span> | <span class=\"bold\">chess-e...</span> | <span class=\"blue\">paused </span> | <span class=\"dim\">4d ago      </span>\n    <span class=\"dim\">stuck on en passant</span>\n<span class=\"dim\">7  </span> | <span class=\"dim\">3 </span> | <span class=\"bold\">markdow...</span> | <span class=\"cyan\">done   </span> | <span class=\"dim\">1w ago      </span>\n<span class=\"dim\">8  </span> | <span class=\"dim\">1 </span> | <span class=\"bold\">budget-cli</span> | <span class=\"red\">blocked</span> | <span class=\"dim\">2w ago      </span>\n    <span class=\"dim\">waiting for the bank's new format</span>",
+    "code": 0
+  },
+  {
+    "columns": 46,
+    "command": "t td",
+    "out": "<span class=\"bold\">TID | ID | NAME             | STATUS | CREATED</span>\n<span class=\"dim\">--- | -- | ---------------- | ------ | -------</span>\n<span class=\"dim\">1  </span> | <span class=\"dim\">1 </span> | <span class=\"bold\">write the cha...</span> |        | <span class=\"dim\">now    </span>\n    <span class=\"dim\">for </span><span class=\"green\">weather-api#8:1</span>\n<span class=\"dim\">2  </span> | <span class=\"dim\">2 </span> | <span class=\"dim\">profile the f...</span> | <span class=\"cyan\">done  </span> | <span class=\"dim\">now    </span>\n    <span class=\"dim\">pixel-editor#6:2, 4k canvas</span>\n<span class=\"dim\">3  </span> | <span class=\"dim\">3 </span> | <span class=\"bold\">renew the domain</span> |        | <span class=\"dim\">now    </span>\n<span class=\"dim\">4  </span> | <span class=\"dim\">4 </span> | <span class=\"bold\">back up the blog</span> | doing  | <span class=\"dim\">now    </span>\n    <span class=\"dim\">dev-blog#4:3</span>\n<span class=\"dim\">5  </span> | <span class=\"dim\">5 </span> | <span class=\"bold\">write the rel...</span> |        | <span class=\"dim\">now    </span>\n    <span class=\"dim\">pixel-editor#6:2</span>",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t td",
+    "out": "<span class=\"bold\">TID | ID | NAME                    | STATUS | CREATED | NOTE</span>\n<span class=\"dim\">--- | -- | ----------------------- | ------ | ------- | ---------------------------</span>\n<span class=\"dim\">1  </span> | <span class=\"dim\">1 </span> | <span class=\"bold\">write the changelog    </span> |        | <span class=\"dim\">now    </span> | <span class=\"dim\">for </span><span class=\"green\">weather-api#8:1</span>\n<span class=\"dim\">2  </span> | <span class=\"dim\">2 </span> | <span class=\"dim\">profile the flood fill </span> | <span class=\"cyan\">done  </span> | <span class=\"dim\">now    </span> | <span class=\"dim\">pixel-editor#6:2, 4k canvas</span>\n<span class=\"dim\">3  </span> | <span class=\"dim\">3 </span> | <span class=\"bold\">renew the domain       </span> |        | <span class=\"dim\">now    </span>\n<span class=\"dim\">4  </span> | <span class=\"dim\">4 </span> | <span class=\"bold\">back up the blog       </span> | doing  | <span class=\"dim\">now    </span> | <span class=\"dim\">dev-blog#4:3</span>\n<span class=\"dim\">5  </span> | <span class=\"dim\">5 </span> | <span class=\"bold\">write the release notes</span> |        | <span class=\"dim\">now    </span> | <span class=\"dim\">pixel-editor#6:2</span>",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t ls api",
+    "out": "<span class=\"bold\">TID | ID | NAME        | STATUS | LAST TOUCHED</span>\n<span class=\"dim\">--- | -- | ----------- | ------ | ------------</span>\n<span class=\"dim\">1  </span> | <span class=\"dim\">8 </span> | <span class=\"bold\">weather-api</span> | <span class=\"green\">active</span> | <span class=\"dim\">7m ago      </span>",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t ls zzz",
+    "out": "no projects found",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t ls s:active",
+    "out": "<span class=\"bold\">TID | ID | NAME        | STATUS | LAST TOUCHED</span>\n<span class=\"dim\">--- | -- | ----------- | ------ | ------------</span>\n<span class=\"dim\">1  </span> | <span class=\"dim\">8 </span> | <span class=\"bold\">weather-api</span> | <span class=\"green\">active</span> | <span class=\"dim\">7m ago      </span>",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t ls '!s:active'",
+    "out": "<span class=\"bold\">TID | ID | NAME            | STATUS  | LAST TOUCHED | NOTE</span>\n<span class=\"dim\">--- | -- | --------------- | ------- | ------------ | ---------------------------------</span>\n<span class=\"dim\">1  </span> | <span class=\"dim\">6 </span> | <span class=\"bold\">pixel-editor   </span> | review  | <span class=\"dim\">40m ago     </span>\n<span class=\"dim\">2  </span> | <span class=\"dim\">4 </span> | <span class=\"bold\">dev-blog       </span> | review  | <span class=\"dim\">2h ago      </span>\n<span class=\"dim\">3  </span> | <span class=\"dim\">2 </span> | <span class=\"bold\">sudoku-solver  </span> | <span class=\"yellow\">todo   </span> | <span class=\"dim\">16h ago     </span>\n<span class=\"dim\">4  </span> | <span class=\"dim\">7 </span> | <span class=\"bold\">lsystem-plants </span> | <span class=\"yellow\">planned</span> | <span class=\"dim\">2d ago      </span>\n<span class=\"dim\">5  </span> | <span class=\"dim\">5 </span> | <span class=\"bold\">chess-engine   </span> | <span class=\"blue\">paused </span> | <span class=\"dim\">4d ago      </span> | <span class=\"dim\">stuck on en passant</span>\n<span class=\"dim\">6  </span> | <span class=\"dim\">3 </span> | <span class=\"bold\">markdown-slides</span> | <span class=\"cyan\">done   </span> | <span class=\"dim\">1w ago      </span>\n<span class=\"dim\">7  </span> | <span class=\"dim\">1 </span> | <span class=\"bold\">budget-cli     </span> | <span class=\"red\">blocked</span> | <span class=\"dim\">2w ago      </span> | <span class=\"dim\">waiting for the bank's new format</span>",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t active",
+    "out": "<span class=\"bold\">weather-api</span> <span class=\"dim\">#8</span>\n<span class=\"dim\">-------------------------------</span>\n\n<span class=\"bold\">Tracking</span>\n  <span class=\"dim\">ID              </span>8\n  <span class=\"dim\">TID             </span>1\n  <span class=\"dim\">Status          </span><span class=\"green\">active</span>\n  <span class=\"dim\">Last touched    </span>2026-12-30 17:51:11  <span class=\"dim\">(7m ago)</span>\n  <span class=\"dim\">Last used       </span>2026-12-30 17:58:15  <span class=\"dim\">(now)</span>\n  <span class=\"dim\">Uses            </span>2\n  <span class=\"dim\">First seen      </span>2026-12-30 17:58:12  <span class=\"dim\">(now)</span>\n\n<span class=\"bold\">Location</span>\n  <span class=\"dim\">Path            </span>/home/me/projects/python/weather-api\n  <span class=\"dim\">Exists          </span><span class=\"green\">yes</span>\n  <span class=\"dim\">Size            </span>10.7 KiB\n  <span class=\"dim\">Files           </span>3\n  <span class=\"dim\">Directories     </span>1\n\n<span class=\"bold\">Project</span>\n  <span class=\"dim\">Language        </span>Python\n  <span class=\"dim\">Version         </span>1.2.0\n  <span class=\"dim\">Package         </span>weather-api\n  <span class=\"dim\">Manifest        </span>pyproject.toml\n\n<span class=\"bold\">Git</span>\n  <span class=\"dim\">Branch          </span>master\n  <span class=\"dim\">Remote          </span>none\n  <span class=\"dim\">Commits         </span>34\n  <span class=\"dim\">Last commit     </span>0330b1d Answer with the next 48 hours  <span class=\"dim\">(7 minutes ago)</span>\n  <span class=\"dim\">Working tree    </span><span class=\"green\">clean</span>\n\n<span class=\"bold\">Todos</span>\n  <span class=\"dim\">#1              </span><span class=\"yellow\">write the changelog</span>",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t paused",
+    "out": "<span class=\"bold\">chess-engine</span> <span class=\"dim\">#5</span>\n<span class=\"dim\">--------------------------------</span>\n\n<span class=\"bold\">Tracking</span>\n  <span class=\"dim\">ID              </span>5\n  <span class=\"dim\">TID             </span>1\n  <span class=\"dim\">Status          </span><span class=\"blue\">paused</span>\n  <span class=\"dim\">Last touched    </span>2026-12-26 16:58:11  <span class=\"dim\">(4d ago)</span>\n  <span class=\"dim\">Last used       </span>2026-12-30 17:58:15  <span class=\"dim\">(now)</span>\n  <span class=\"dim\">Uses            </span>3\n  <span class=\"dim\">First seen      </span>2026-12-30 17:58:12  <span class=\"dim\">(now)</span>\n\n<span class=\"bold\">Location</span>\n  <span class=\"dim\">Path            </span>/home/me/projects/rust/chess-engine\n  <span class=\"dim\">Exists          </span><span class=\"green\">yes</span>\n  <span class=\"dim\">Size            </span>13.4 KiB\n  <span class=\"dim\">Files           </span>3\n  <span class=\"dim\">Directories     </span>2\n\n<span class=\"bold\">Project</span>\n  <span class=\"dim\">Language        </span>Rust\n  <span class=\"dim\">Version         </span>0.1.0\n  <span class=\"dim\">Package         </span>chess-engine\n  <span class=\"dim\">Manifest        </span>Cargo.toml\n\n<span class=\"bold\">Git</span>\n  <span class=\"dim\">Branch          </span>master\n  <span class=\"dim\">Remote          </span>none\n  <span class=\"dim\">Commits         </span>12\n  <span class=\"dim\">Last commit     </span>ee5b96f Castle on both sides  <span class=\"dim\">(4 days ago)</span>\n  <span class=\"dim\">Working tree    </span><span class=\"green\">clean</span>\n\n<span class=\"bold\">Note</span>\n  <span class=\"dim\">stuck on en passant</span>",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t ls all",
+    "out": "<span class=\"bold\">TID | ID | NAME            | STATUS  | LAST TOUCHED | NOTE</span>\n<span class=\"dim\">--- | -- | --------------- | ------- | ------------ | ---------------------------------</span>\n<span class=\"dim\">1  </span> | <span class=\"dim\">8 </span> | <span class=\"bold\">weather-api    </span> | <span class=\"green\">active </span> | <span class=\"dim\">7m ago      </span>\n<span class=\"dim\">2  </span> | <span class=\"dim\">6 </span> | <span class=\"bold\">pixel-editor   </span> | review  | <span class=\"dim\">40m ago     </span>\n<span class=\"dim\">3  </span> | <span class=\"dim\">4 </span> | <span class=\"bold\">dev-blog       </span> | review  | <span class=\"dim\">2h ago      </span>\n<span class=\"dim\">4  </span> | <span class=\"dim\">2 </span> | <span class=\"bold\">sudoku-solver  </span> | <span class=\"yellow\">todo   </span> | <span class=\"dim\">16h ago     </span>\n<span class=\"dim\">5  </span> | <span class=\"dim\">7 </span> | <span class=\"bold\">lsystem-plants </span> | <span class=\"yellow\">planned</span> | <span class=\"dim\">2d ago      </span>\n<span class=\"dim\">6  </span> | <span class=\"dim\">5 </span> | <span class=\"bold\">chess-engine   </span> | <span class=\"blue\">paused </span> | <span class=\"dim\">4d ago      </span> | <span class=\"dim\">stuck on en passant</span>\n<span class=\"dim\">7  </span> | <span class=\"dim\">3 </span> | <span class=\"bold\">markdown-slides</span> | <span class=\"cyan\">done   </span> | <span class=\"dim\">1w ago      </span>\n<span class=\"dim\">8  </span> | <span class=\"dim\">1 </span> | <span class=\"bold\">budget-cli     </span> | <span class=\"red\">blocked</span> | <span class=\"dim\">2w ago      </span> | <span class=\"dim\">waiting for the bank's new format</span>",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t undo",
+    "out": "undone, 8 projects tracked\n  <span class=\"dim\">3 changed back</span>\n  <span class=\"dim\">undo again to put it back</span>",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t undo",
+    "out": "undone, 8 projects tracked\n  <span class=\"dim\">3 changed back</span>\n  <span class=\"dim\">undo again to put it back</span>",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t pix st review",
+    "out": "nothing changed",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t i:6 sn slow on big canvases",
+    "out": "edited <span class=\"dim\">2</span> | <span class=\"dim\">6</span> | <span class=\"bold\">pixel-editor</span> | review | <span class=\"dim\">40m ago</span>\n  note: <span class=\"dim\">\"\"</span> -&gt; slow on big canvases",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t ls",
+    "out": "<span class=\"bold\">TID | ID | NAME            | STATUS  | LAST TOUCHED | NOTE</span>\n<span class=\"dim\">--- | -- | --------------- | ------- | ------------ | ---------------------------------</span>\n<span class=\"dim\">1  </span> | <span class=\"dim\">8 </span> | <span class=\"bold\">weather-api    </span> | <span class=\"green\">active </span> | <span class=\"dim\">7m ago      </span>\n<span class=\"dim\">2  </span> | <span class=\"dim\">6 </span> | <span class=\"bold\">pixel-editor   </span> | review  | <span class=\"dim\">40m ago     </span> | <span class=\"dim\">slow on big canvases</span>\n<span class=\"dim\">3  </span> | <span class=\"dim\">4 </span> | <span class=\"bold\">dev-blog       </span> | review  | <span class=\"dim\">2h ago      </span>\n<span class=\"dim\">4  </span> | <span class=\"dim\">2 </span> | <span class=\"bold\">sudoku-solver  </span> | <span class=\"yellow\">todo   </span> | <span class=\"dim\">16h ago     </span>\n<span class=\"dim\">5  </span> | <span class=\"dim\">7 </span> | <span class=\"bold\">lsystem-plants </span> | <span class=\"yellow\">planned</span> | <span class=\"dim\">2d ago      </span>\n<span class=\"dim\">6  </span> | <span class=\"dim\">5 </span> | <span class=\"bold\">chess-engine   </span> | <span class=\"blue\">paused </span> | <span class=\"dim\">4d ago      </span> | <span class=\"dim\">stuck on en passant</span>\n<span class=\"dim\">7  </span> | <span class=\"dim\">3 </span> | <span class=\"bold\">markdown-slides</span> | <span class=\"cyan\">done   </span> | <span class=\"dim\">1w ago      </span>\n<span class=\"dim\">8  </span> | <span class=\"dim\">1 </span> | <span class=\"bold\">budget-cli     </span> | <span class=\"red\">blocked</span> | <span class=\"dim\">2w ago      </span> | <span class=\"dim\">waiting for the bank's new format</span>",
+    "code": 0
+  },
+  {
+    "columns": 46,
+    "command": "t ls s:active",
+    "out": "<span class=\"bold\">TID | ID | NAME        | STATUS | LAST TOUCHED</span>\n<span class=\"dim\">--- | -- | ----------- | ------ | ------------</span>\n<span class=\"dim\">1  </span> | <span class=\"dim\">8 </span> | <span class=\"bold\">weather-api</span> | <span class=\"green\">active</span> | <span class=\"dim\">7m ago      </span>",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t 2 st todo",
+    "out": "nothing changed",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t t:2 st someday",
+    "out": "[ERROR] no project matches TID '2'\n<span class=\"dim\">        status did nothing</span>",
+    "code": 1
+  },
+  {
+    "columns": 100,
+    "command": "t st we blocked",
+    "out": "edited <span class=\"dim\">1</span> | <span class=\"dim\">8</span> | <span class=\"bold\">weather-api</span> | <span class=\"red\">blocked</span> | <span class=\"dim\">7m ago</span>\n  status: <span class=\"dim\">active</span> -&gt; blocked",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t note we waits for the API key",
+    "out": "edited <span class=\"dim\">1</span> | <span class=\"dim\">8</span> | <span class=\"bold\">weather-api</span> | <span class=\"red\">blocked</span> | <span class=\"dim\">7m ago</span>\n  note: <span class=\"dim\">\"\"</span> -&gt; waits for the API key",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t we note",
+    "out": "edited <span class=\"dim\">1</span> | <span class=\"dim\">8</span> | <span class=\"bold\">weather-api</span> | <span class=\"red\">blocked</span> | <span class=\"dim\">7m ago</span>\n  note: <span class=\"dim\">waits for the API key</span> -&gt; \"\"",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t we sn",
+    "out": "nothing changed",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t we",
+    "out": "<span class=\"bold\">weather-api</span> <span class=\"dim\">#8</span>\n<span class=\"dim\">-------------------------------</span>\n\n<span class=\"bold\">Tracking</span>\n  <span class=\"dim\">ID              </span>8\n  <span class=\"dim\">TID             </span>1\n  <span class=\"dim\">Status          </span><span class=\"red\">blocked</span>\n  <span class=\"dim\">Last touched    </span>2026-12-30 17:51:11  <span class=\"dim\">(7m ago)</span>\n  <span class=\"dim\">Last used       </span>2026-12-30 17:58:16  <span class=\"dim\">(now)</span>\n  <span class=\"dim\">Uses            </span>7\n  <span class=\"dim\">First seen      </span>2026-12-30 17:58:12  <span class=\"dim\">(now)</span>\n\n<span class=\"bold\">Location</span>\n  <span class=\"dim\">Path            </span>/home/me/projects/python/weather-api\n  <span class=\"dim\">Exists          </span><span class=\"green\">yes</span>\n  <span class=\"dim\">Size            </span>10.7 KiB\n  <span class=\"dim\">Files           </span>3\n  <span class=\"dim\">Directories     </span>1\n\n<span class=\"bold\">Project</span>\n  <span class=\"dim\">Language        </span>Python\n  <span class=\"dim\">Version         </span>1.2.0\n  <span class=\"dim\">Package         </span>weather-api\n  <span class=\"dim\">Manifest        </span>pyproject.toml\n\n<span class=\"bold\">Git</span>\n  <span class=\"dim\">Branch          </span>master\n  <span class=\"dim\">Remote          </span>none\n  <span class=\"dim\">Commits         </span>34\n  <span class=\"dim\">Last commit     </span>0330b1d Answer with the next 48 hours  <span class=\"dim\">(7 minutes ago)</span>\n  <span class=\"dim\">Working tree    </span><span class=\"green\">clean</span>\n\n<span class=\"bold\">Todos</span>\n  <span class=\"dim\">#1              </span><span class=\"yellow\">write the changelog</span>",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t chess",
+    "out": "<span class=\"bold\">chess-engine</span> <span class=\"dim\">#5</span>\n<span class=\"dim\">--------------------------------</span>\n\n<span class=\"bold\">Tracking</span>\n  <span class=\"dim\">ID              </span>5\n  <span class=\"dim\">TID             </span>1\n  <span class=\"dim\">Status          </span><span class=\"blue\">paused</span>\n  <span class=\"dim\">Last touched    </span>2026-12-26 16:58:11  <span class=\"dim\">(4d ago)</span>\n  <span class=\"dim\">Last used       </span>2026-12-30 17:58:16  <span class=\"dim\">(now)</span>\n  <span class=\"dim\">Uses            </span>4\n  <span class=\"dim\">First seen      </span>2026-12-30 17:58:12  <span class=\"dim\">(now)</span>\n\n<span class=\"bold\">Location</span>\n  <span class=\"dim\">Path            </span>/home/me/projects/rust/chess-engine\n  <span class=\"dim\">Exists          </span><span class=\"green\">yes</span>\n  <span class=\"dim\">Size            </span>13.4 KiB\n  <span class=\"dim\">Files           </span>3\n  <span class=\"dim\">Directories     </span>2\n\n<span class=\"bold\">Project</span>\n  <span class=\"dim\">Language        </span>Rust\n  <span class=\"dim\">Version         </span>0.1.0\n  <span class=\"dim\">Package         </span>chess-engine\n  <span class=\"dim\">Manifest        </span>Cargo.toml\n\n<span class=\"bold\">Git</span>\n  <span class=\"dim\">Branch          </span>master\n  <span class=\"dim\">Remote          </span>none\n  <span class=\"dim\">Commits         </span>12\n  <span class=\"dim\">Last commit     </span>ee5b96f Castle on both sides  <span class=\"dim\">(4 days ago)</span>\n  <span class=\"dim\">Working tree    </span><span class=\"green\">clean</span>\n\n<span class=\"bold\">Note</span>\n  <span class=\"dim\">stuck on en passant</span>",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t lsys",
+    "out": "<span class=\"bold\">lsystem-plants</span> <span class=\"dim\">#7</span>\n<span class=\"dim\">----------------------------------</span>\n\n<span class=\"bold\">Tracking</span>\n  <span class=\"dim\">ID              </span>7\n  <span class=\"dim\">TID             </span>1\n  <span class=\"dim\">Status          </span><span class=\"yellow\">planned</span>\n  <span class=\"dim\">Last touched    </span>2026-12-28 16:58:11  <span class=\"dim\">(2d ago)</span>\n  <span class=\"dim\">Last used       </span>2026-12-30 17:58:16  <span class=\"dim\">(now)</span>\n  <span class=\"dim\">Uses            </span>2\n  <span class=\"dim\">First seen      </span>2026-12-30 17:58:12  <span class=\"dim\">(now)</span>\n\n<span class=\"bold\">Location</span>\n  <span class=\"dim\">Path            </span>/home/me/projects/python/lsystem-plants\n  <span class=\"dim\">Exists          </span><span class=\"green\">yes</span>\n  <span class=\"dim\">Size            </span>3.9 KiB\n  <span class=\"dim\">Files           </span>2\n  <span class=\"dim\">Directories     </span>1\n\n<span class=\"bold\">Project</span>\n  <span class=\"dim\">Language        </span>Python\n\n<span class=\"bold\">Git</span>\n  <span class=\"dim\">Branch          </span>master\n  <span class=\"dim\">Remote          </span>none\n  <span class=\"dim\">Commits         </span>4\n  <span class=\"dim\">Last commit     </span>ca148bb Grow the first fern  <span class=\"dim\">(2 days ago)</span>\n  <span class=\"dim\">Working tree    </span><span class=\"green\">clean</span>",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t budget",
+    "out": "<span class=\"bold\">budget-cli</span> <span class=\"dim\">#1</span>\n<span class=\"dim\">------------------------------</span>\n\n<span class=\"bold\">Tracking</span>\n  <span class=\"dim\">ID              </span>1\n  <span class=\"dim\">TID             </span>1\n  <span class=\"dim\">Status          </span><span class=\"red\">blocked</span>\n  <span class=\"dim\">Last touched    </span>2026-12-15 17:58:11  <span class=\"dim\">(2w ago)</span>\n  <span class=\"dim\">Last used       </span>2026-12-30 17:58:17  <span class=\"dim\">(now)</span>\n  <span class=\"dim\">Uses            </span>3\n  <span class=\"dim\">First seen      </span>2026-12-30 17:58:12  <span class=\"dim\">(now)</span>\n\n<span class=\"bold\">Location</span>\n  <span class=\"dim\">Path            </span>/home/me/projects/go/budget-cli\n  <span class=\"dim\">Exists          </span><span class=\"green\">yes</span>\n  <span class=\"dim\">Size            </span>10.2 KiB\n  <span class=\"dim\">Files           </span>3\n  <span class=\"dim\">Directories     </span>1\n\n<span class=\"bold\">Project</span>\n  <span class=\"dim\">Language        </span>Go\n  <span class=\"dim\">Version         </span>-\n  <span class=\"dim\">Package         </span>example.com/budget-cli\n  <span class=\"dim\">Manifest        </span>go.mod\n\n<span class=\"bold\">Git</span>\n  <span class=\"dim\">Branch          </span>master\n  <span class=\"dim\">Remote          </span>none\n  <span class=\"dim\">Commits         </span>21\n  <span class=\"dim\">Last commit     </span>c18cf1f Read the new bank export  <span class=\"dim\">(2 weeks ago)</span>\n  <span class=\"dim\">Working tree    </span><span class=\"green\">clean</span>\n\n<span class=\"bold\">Note</span>\n  <span class=\"dim\">waiting for the bank's new format</span>",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t 7",
+    "out": "<span class=\"bold\">lsystem-plants</span> <span class=\"dim\">#7</span>\n<span class=\"dim\">----------------------------------</span>\n\n<span class=\"bold\">Tracking</span>\n  <span class=\"dim\">ID              </span>7\n  <span class=\"dim\">TID             </span>1\n  <span class=\"dim\">Status          </span><span class=\"yellow\">planned</span>\n  <span class=\"dim\">Last touched    </span>2026-12-28 16:58:11  <span class=\"dim\">(2d ago)</span>\n  <span class=\"dim\">Last used       </span>2026-12-30 17:58:17  <span class=\"dim\">(now)</span>\n  <span class=\"dim\">Uses            </span>3\n  <span class=\"dim\">First seen      </span>2026-12-30 17:58:12  <span class=\"dim\">(now)</span>\n\n<span class=\"bold\">Location</span>\n  <span class=\"dim\">Path            </span>/home/me/projects/python/lsystem-plants\n  <span class=\"dim\">Exists          </span><span class=\"green\">yes</span>\n  <span class=\"dim\">Size            </span>3.9 KiB\n  <span class=\"dim\">Files           </span>2\n  <span class=\"dim\">Directories     </span>1\n\n<span class=\"bold\">Project</span>\n  <span class=\"dim\">Language        </span>Python\n\n<span class=\"bold\">Git</span>\n  <span class=\"dim\">Branch          </span>master\n  <span class=\"dim\">Remote          </span>none\n  <span class=\"dim\">Commits         </span>4\n  <span class=\"dim\">Last commit     </span>ca148bb Grow the first fern  <span class=\"dim\">(2 days ago)</span>\n  <span class=\"dim\">Working tree    </span><span class=\"green\">clean</span>",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t st st done",
+    "out": "[ERROR] multiple projects match 'st':\n  <span class=\"bold\">ID | TID | NAME           | STATUS  | LAST TOUCHED | NOTE</span>\n  <span class=\"dim\">-- | --- | -------------- | ------- | ------------ | --------------------</span>\n  <span class=\"dim\">5 </span> | <span class=\"dim\">1  </span> | <span class=\"bold\">chess-engine  </span> | <span class=\"blue\">paused </span> | <span class=\"dim\">4d ago      </span> | <span class=\"dim\">stuck on en passant</span>\n  <span class=\"dim\">6 </span> | <span class=\"dim\">2  </span> | <span class=\"bold\">pixel-editor  </span> | review  | <span class=\"dim\">40m ago     </span> | <span class=\"dim\">slow on big canvases</span>\n  <span class=\"dim\">7 </span> | <span class=\"dim\">3  </span> | <span class=\"bold\">lsystem-plants</span> | <span class=\"yellow\">planned</span> | <span class=\"dim\">2d ago      </span>\n        pick a row with :1, :2, :3, or an ID with i:&lt;id&gt;\n<span class=\"dim\">        status did nothing</span>",
+    "code": 1
+  },
+  {
+    "columns": 100,
+    "command": "t ch st",
+    "out": "[ERROR] status requires a value",
+    "code": 1
+  },
+  {
+    "columns": 100,
+    "command": "t 8 st done",
+    "out": "edited <span class=\"dim\">-</span> | <span class=\"dim\">8</span> | <span class=\"bold\">weather-api</span> | <span class=\"cyan\">done</span> | <span class=\"dim\">7m ago</span>\n  status: <span class=\"dim\">blocked</span> -&gt; done",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t bogus",
+    "out": "[ERROR] project 'bogus' was not found",
+    "code": 1
+  },
+  {
+    "columns": 100,
+    "command": "t bogus st done",
+    "out": "[ERROR] project 'bogus' was not found\n<span class=\"dim\">        status did nothing</span>",
+    "code": 1
+  },
+  {
+    "columns": 100,
+    "command": "t 77",
+    "out": "[ERROR] '77' is not a known ID, TID or project",
+    "code": 1
+  },
+  {
+    "columns": 100,
+    "command": "t nothing here",
+    "out": "[ERROR] project 'nothing' was not found\n[ERROR] project 'here' was not found",
+    "code": 1
+  },
+  {
+    "columns": 100,
+    "command": "t path pix",
+    "out": "/home/me/projects/rust/pixel-editor",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t path bogus",
+    "out": "[ERROR] project 'bogus' was not found",
+    "code": 1
+  },
+  {
+    "columns": 100,
+    "command": "t path",
+    "out": "[ERROR] path requires a project\n<span class=\"dim\">        a bare #5 is a comment to the shell; please write id:5 or quote it as '#5'</span>",
+    "code": 1
+  },
+  {
+    "columns": 100,
+    "command": "t status",
+    "out": "<span class=\"bold\">Statuses in use</span>\n  <span class=\"cyan\">done            </span>2\n  review          2\n  <span class=\"red\">blocked         </span>1\n  <span class=\"blue\">paused          </span>1\n  <span class=\"yellow\">planned         </span>1\n  <span class=\"yellow\">todo            </span>1\n\n<span class=\"bold\">Configured but unused</span>\n  <span class=\"dim\">active, archived, completed, current, deleted, final, maintenance, review-needed, shelf, unknown</span>\n\n<span class=\"dim\">t list s:&lt;status&gt;        only those projects</span>\n<span class=\"dim\">t list !s:&lt;status&gt;       everything else</span>\n<span class=\"dim\">t status s:&lt;old&gt; &lt;new&gt;   move every project from one to another</span>",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t stats",
+    "out": "<span class=\"bold\">Tracked projects</span>\n  total         8\n\n<span class=\"bold\">By status</span>\n  <span class=\"cyan\">done          </span>2\n  review        2\n  <span class=\"red\">blocked       </span>1\n  <span class=\"blue\">paused        </span>1\n  <span class=\"yellow\">planned       </span>1\n  <span class=\"yellow\">todo          </span>1\n\n<span class=\"bold\">Activity</span>\n  newest        weather-api (7m ago)\n  oldest        budget-cli (2w ago)\n\n<span class=\"bold\">Used with tracker</span>\n  last          pixel-editor (now)\n  tracked       8 of 8\n\n<span class=\"bold\">Todos</span>\n  total         5\n  left          4\n\n<span class=\"dim\">database: /home/me/.local/share/tracker/data.json</span>",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t td 2 done",
+    "out": "nothing changed",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t td write done",
+    "out": "[ERROR] multiple todos match 'write':\n  <span class=\"bold\">ID | TID | NAME                    | CREATED</span>\n  <span class=\"dim\">-- | --- | ----------------------- | -------</span>\n  <span class=\"dim\">1 </span> | <span class=\"dim\">1  </span> | <span class=\"bold\">write the changelog    </span> | <span class=\"dim\">now    </span>\n  <span class=\"dim\">5 </span> | <span class=\"dim\">2  </span> | <span class=\"bold\">write the release notes</span> | <span class=\"dim\">now    </span>\n        pick a row with :1, :2, or an ID with i:&lt;id&gt;\n<span class=\"dim\">        status did nothing</span>",
+    "code": 1
+  },
+  {
+    "columns": 100,
+    "command": "t td write reopen",
+    "out": "[ERROR] multiple todos match 'write':\n  <span class=\"bold\">ID | TID | NAME                    | CREATED</span>\n  <span class=\"dim\">-- | --- | ----------------------- | -------</span>\n  <span class=\"dim\">1 </span> | <span class=\"dim\">1  </span> | <span class=\"bold\">write the changelog    </span> | <span class=\"dim\">now    </span>\n  <span class=\"dim\">5 </span> | <span class=\"dim\">2  </span> | <span class=\"bold\">write the release notes</span> | <span class=\"dim\">now    </span>\n        pick a row with :1, :2, or an ID with i:&lt;id&gt;\n<span class=\"dim\">        status did nothing</span>",
+    "code": 1
+  },
+  {
+    "columns": 100,
+    "command": "t td write st doing",
+    "out": "[ERROR] multiple todos match 'write':\n  <span class=\"bold\">ID | TID | NAME                    | CREATED</span>\n  <span class=\"dim\">-- | --- | ----------------------- | -------</span>\n  <span class=\"dim\">1 </span> | <span class=\"dim\">1  </span> | <span class=\"bold\">write the changelog    </span> | <span class=\"dim\">now    </span>\n  <span class=\"dim\">5 </span> | <span class=\"dim\">2  </span> | <span class=\"bold\">write the release notes</span> | <span class=\"dim\">now    </span>\n        pick a row with :1, :2, or an ID with i:&lt;id&gt;\n<span class=\"dim\">        status did nothing</span>",
+    "code": 1
+  },
+  {
+    "columns": 100,
+    "command": "t td write sn by friday",
+    "out": "[ERROR] multiple todos match 'write':\n  <span class=\"bold\">ID | TID | NAME                    | CREATED</span>\n  <span class=\"dim\">-- | --- | ----------------------- | -------</span>\n  <span class=\"dim\">1 </span> | <span class=\"dim\">1  </span> | <span class=\"bold\">write the changelog    </span> | <span class=\"dim\">now    </span>\n  <span class=\"dim\">5 </span> | <span class=\"dim\">2  </span> | <span class=\"bold\">write the release notes</span> | <span class=\"dim\">now    </span>\n        pick a row with :1, :2, or an ID with i:&lt;id&gt;\n[ERROR] todo 'sn' was not found\n[ERROR] todo 'by' was not found\n[ERROR] todo 'friday' was not found",
+    "code": 1
+  },
+  {
+    "columns": 100,
+    "command": "t td done 3",
+    "out": "edited <span class=\"dim\">-</span> | <span class=\"dim\">3</span> | <span class=\"dim\">renew the domain</span> | <span class=\"cyan\">done</span> | <span class=\"dim\">now</span>\n  status: <span class=\"dim\">todo</span> -&gt; done",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t td back",
+    "out": "<span class=\"bold\">back up the blog</span> <span class=\"dim\">#4</span>\n<span class=\"dim\">------------------------------------</span>\n  <span class=\"dim\">ID            </span>4\n  <span class=\"dim\">TID           </span>1\n  <span class=\"dim\">Status        </span>doing\n  <span class=\"dim\">Created       </span>2026-12-30 17:58:14  <span class=\"dim\">(now)</span>\n  <span class=\"dim\">Updated       </span>2026-12-30 17:58:14  <span class=\"dim\">(now)</span>\n\n<span class=\"bold\">Projects</span>\n  <span class=\"dim\">#4            </span>dev-blog\n\n<span class=\"bold\">Note</span>\n  <span class=\"dim\">dev-blog#4:-</span>",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t td 3",
+    "out": "<span class=\"bold\">renew the domain</span> <span class=\"dim\">#3</span>\n<span class=\"dim\">------------------------------------</span>\n  <span class=\"dim\">ID            </span>3\n  <span class=\"dim\">TID           </span>1\n  <span class=\"dim\">Status        </span><span class=\"cyan\">done</span>\n  <span class=\"dim\">Created       </span>2026-12-30 17:58:14  <span class=\"dim\">(now)</span>\n  <span class=\"dim\">Updated       </span>2026-12-30 17:58:18  <span class=\"dim\">(now)</span>\n  <span class=\"dim\">Done at       </span>2026-12-30 17:58:18  <span class=\"dim\">(now)</span>",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t td write",
+    "out": "[ERROR] multiple todos match 'write':\n  <span class=\"bold\">ID | TID | NAME                    | CREATED</span>\n  <span class=\"dim\">-- | --- | ----------------------- | -------</span>\n  <span class=\"dim\">1 </span> | <span class=\"dim\">1  </span> | <span class=\"bold\">write the changelog    </span> | <span class=\"dim\">now    </span>\n  <span class=\"dim\">5 </span> | <span class=\"dim\">2  </span> | <span class=\"bold\">write the release notes</span> | <span class=\"dim\">now    </span>\n        pick a row with :1, :2, or an ID with i:&lt;id&gt;",
+    "code": 1
+  },
+  {
+    "columns": 100,
+    "command": "t td s:done",
+    "out": "<span class=\"dim\">1</span> | <span class=\"dim\">2</span> | <span class=\"dim\">profile the flood fill</span> | <span class=\"cyan\">done</span> | <span class=\"dim\">now</span> | <span class=\"dim\">pixel-editor#6:2, 4k canvas</span>\n<span class=\"dim\">2</span> | <span class=\"dim\">3</span> | <span class=\"dim\">renew the domain      </span> | <span class=\"cyan\">done</span> | <span class=\"dim\">now</span>",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t td doing",
+    "out": "<span class=\"bold\">back up the blog</span> <span class=\"dim\">#4</span>\n<span class=\"dim\">------------------------------------</span>\n  <span class=\"dim\">ID            </span>4\n  <span class=\"dim\">TID           </span>1\n  <span class=\"dim\">Status        </span>doing\n  <span class=\"dim\">Created       </span>2026-12-30 17:58:14  <span class=\"dim\">(now)</span>\n  <span class=\"dim\">Updated       </span>2026-12-30 17:58:14  <span class=\"dim\">(now)</span>\n\n<span class=\"bold\">Projects</span>\n  <span class=\"dim\">#4            </span>dev-blog\n\n<span class=\"bold\">Note</span>\n  <span class=\"dim\">dev-blog#4:-</span>",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t td the done",
+    "out": "[ERROR] multiple todos match 'the':\n  <span class=\"bold\">ID | TID | NAME                    | STATUS | CREATED</span>\n  <span class=\"dim\">-- | --- | ----------------------- | ------ | -------</span>\n  <span class=\"dim\">1 </span> | <span class=\"dim\">1  </span> | <span class=\"bold\">write the changelog    </span> |        | <span class=\"dim\">now    </span>\n  <span class=\"dim\">2 </span> | <span class=\"dim\">2  </span> | <span class=\"dim\">profile the flood fill </span> | <span class=\"cyan\">done  </span> | <span class=\"dim\">now    </span>\n  <span class=\"dim\">3 </span> | <span class=\"dim\">3  </span> | <span class=\"dim\">renew the domain       </span> | <span class=\"cyan\">done  </span> | <span class=\"dim\">now    </span>\n  <span class=\"dim\">4 </span> | <span class=\"dim\">4  </span> | <span class=\"bold\">back up the blog       </span> | doing  | <span class=\"dim\">now    </span>\n  <span class=\"dim\">5 </span> | <span class=\"dim\">5  </span> | <span class=\"bold\">write the release notes</span> |        | <span class=\"dim\">now    </span>\n        pick a row with :1, :2, :3, or an ID with i:&lt;id&gt;\n<span class=\"dim\">        status did nothing</span>",
+    "code": 1
+  },
+  {
+    "columns": 100,
+    "command": "t td bogus",
+    "out": "[ERROR] todo 'bogus' was not found",
+    "code": 1
+  },
+  {
+    "columns": 100,
+    "command": "t td bogus done",
+    "out": "[ERROR] todo 'bogus' was not found\n<span class=\"dim\">        status did nothing</span>",
+    "code": 1
+  },
+  {
+    "columns": 100,
+    "command": "t td add milk s shop n oat",
+    "out": "added <span class=\"dim\">6</span> | <span class=\"dim\">6</span> | <span class=\"bold\">milk</span> | shop | <span class=\"dim\">now</span>",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t td add",
+    "out": "[ERROR] add requires something to do\n<span class=\"dim\">        t td add read the manual n before friday</span>",
+    "code": 1
+  },
+  {
+    "columns": 100,
+    "command": "t td ls s:done",
+    "out": "<span class=\"bold\">TID | ID | NAME                   | STATUS | CREATED | NOTE</span>\n<span class=\"dim\">--- | -- | ---------------------- | ------ | ------- | ---------------------------</span>\n<span class=\"dim\">1  </span> | <span class=\"dim\">2 </span> | <span class=\"dim\">profile the flood fill</span> | <span class=\"cyan\">done  </span> | <span class=\"dim\">now    </span> | <span class=\"dim\">pixel-editor#6:2, 4k canvas</span>\n<span class=\"dim\">2  </span> | <span class=\"dim\">3 </span> | <span class=\"dim\">renew the domain      </span> | <span class=\"cyan\">done  </span> | <span class=\"dim\">now    </span>",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t td ls blog",
+    "out": "<span class=\"bold\">TID | ID | NAME             | STATUS | CREATED | NOTE</span>\n<span class=\"dim\">--- | -- | ---------------- | ------ | ------- | ------------</span>\n<span class=\"dim\">1  </span> | <span class=\"dim\">4 </span> | <span class=\"bold\">back up the blog</span> | doing  | <span class=\"dim\">now    </span> | <span class=\"dim\">dev-blog#4:-</span>",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t td ls zzz",
+    "out": "no todos found",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t td undo",
+    "out": "undone, 5 todos tracked\n  <span class=\"dim\">1 removed back</span>\n  <span class=\"dim\">t td undo again to put it back</span>",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t td undo",
+    "out": "undone, 6 todos tracked\n  <span class=\"dim\">1 added back</span>\n  <span class=\"dim\">t td undo again to put it back</span>",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t td",
+    "out": "<span class=\"bold\">TID | ID | NAME                    | STATUS | CREATED | NOTE</span>\n<span class=\"dim\">--- | -- | ----------------------- | ------ | ------- | ---------------------------</span>\n<span class=\"dim\">1  </span> | <span class=\"dim\">1 </span> | <span class=\"bold\">write the changelog    </span> |        | <span class=\"dim\">now    </span> | <span class=\"dim\">for </span><span class=\"cyan\">weather-api#8:-</span>\n<span class=\"dim\">2  </span> | <span class=\"dim\">2 </span> | <span class=\"dim\">profile the flood fill </span> | <span class=\"cyan\">done  </span> | <span class=\"dim\">now    </span> | <span class=\"dim\">pixel-editor#6:2, 4k canvas</span>\n<span class=\"dim\">3  </span> | <span class=\"dim\">3 </span> | <span class=\"dim\">renew the domain       </span> | <span class=\"cyan\">done  </span> | <span class=\"dim\">now    </span>\n<span class=\"dim\">4  </span> | <span class=\"dim\">4 </span> | <span class=\"bold\">back up the blog       </span> | doing  | <span class=\"dim\">now    </span> | <span class=\"dim\">dev-blog#4:-</span>\n<span class=\"dim\">5  </span> | <span class=\"dim\">5 </span> | <span class=\"bold\">write the release notes</span> |        | <span class=\"dim\">now    </span> | <span class=\"dim\">pixel-editor#6:2</span>\n<span class=\"dim\">6  </span> | <span class=\"dim\">6 </span> | <span class=\"bold\">milk                   </span> | shop   | <span class=\"dim\">now    </span> | <span class=\"dim\">oat</span>",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t td rm milk",
+    "out": "removed <span class=\"dim\">6</span> | <span class=\"dim\">6</span> | <span class=\"bold\">milk</span> | shop | <span class=\"dim\">now</span> | <span class=\"dim\">oat</span>",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t rm chess",
+    "out": "removed <span class=\"dim\">1</span> | <span class=\"dim\">5</span> | <span class=\"bold\">chess-engine</span> | <span class=\"blue\">paused</span> | <span class=\"dim\">4d ago</span> | <span class=\"dim\">stuck on en passant</span>",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t undo",
+    "out": "undone, 8 projects tracked\n  <span class=\"dim\">1 added back</span>\n  <span class=\"dim\">undo again to put it back</span>",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t rm bogus",
+    "out": "[ERROR] project 'bogus' was not found\n<span class=\"dim\">        remove did nothing</span>",
+    "code": 1
+  },
+  {
+    "columns": 100,
+    "command": "t ls s:active | cat",
+    "out": "no projects found",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t ls | grep rust",
+    "out": "",
+    "code": 1
+  },
+  {
+    "columns": 100,
+    "command": "t ls | grep engine",
+    "out": "6   | 5  | chess-engine    | paused  | 4d ago       | stuck on en passant",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t ls passant",
+    "out": "no projects found",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t slides",
+    "out": "<span class=\"bold\">markdown-slides</span> <span class=\"dim\">#3</span>\n<span class=\"dim\">-----------------------------------</span>\n\n<span class=\"bold\">Tracking</span>\n  <span class=\"dim\">ID              </span>3\n  <span class=\"dim\">TID             </span>1\n  <span class=\"dim\">Status          </span><span class=\"cyan\">done</span>\n  <span class=\"dim\">Last touched    </span>2026-12-22 17:58:11  <span class=\"dim\">(1w ago)</span>\n  <span class=\"dim\">Last used       </span>2026-12-30 17:58:21  <span class=\"dim\">(now)</span>\n  <span class=\"dim\">Uses            </span>2\n  <span class=\"dim\">First seen      </span>2026-12-30 17:58:12  <span class=\"dim\">(now)</span>\n\n<span class=\"bold\">Location</span>\n  <span class=\"dim\">Path            </span>/home/me/projects/web/markdown-slides\n  <span class=\"dim\">Exists          </span><span class=\"green\">yes</span>\n  <span class=\"dim\">Size            </span>7.0 KiB\n  <span class=\"dim\">Files           </span>3\n  <span class=\"dim\">Directories     </span>1\n\n<span class=\"bold\">Project</span>\n  <span class=\"dim\">Language        </span>JavaScript\n  <span class=\"dim\">Version         </span>1.0.0\n  <span class=\"dim\">Package         </span>markdown-slides\n  <span class=\"dim\">Manifest        </span>package.json\n\n<span class=\"bold\">Git</span>\n  <span class=\"dim\">Branch          </span>master\n  <span class=\"dim\">Remote          </span>none\n  <span class=\"dim\">Commits         </span>16\n  <span class=\"dim\">Last commit     </span>49edf97 Turn the page with the arrow keys  <span class=\"dim\">(1 week ago)</span>\n  <span class=\"dim\">Working tree    </span><span class=\"green\">clean</span>",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t sudoku",
+    "out": "<span class=\"bold\">sudoku-solver</span> <span class=\"dim\">#2</span>\n<span class=\"dim\">---------------------------------</span>\n\n<span class=\"bold\">Tracking</span>\n  <span class=\"dim\">ID              </span>2\n  <span class=\"dim\">TID             </span>1\n  <span class=\"dim\">Status          </span><span class=\"yellow\">todo</span>\n  <span class=\"dim\">Last touched    </span>2026-12-30 01:58:11  <span class=\"dim\">(16h ago)</span>\n  <span class=\"dim\">Last used       </span>2026-12-30 17:58:21  <span class=\"dim\">(now)</span>\n  <span class=\"dim\">Uses            </span>3\n  <span class=\"dim\">First seen      </span>2026-12-30 17:58:12  <span class=\"dim\">(now)</span>\n\n<span class=\"bold\">Location</span>\n  <span class=\"dim\">Path            </span>/home/me/projects/cpp/sudoku-solver\n  <span class=\"dim\">Exists          </span><span class=\"green\">yes</span>\n  <span class=\"dim\">Size            </span>7.7 KiB\n  <span class=\"dim\">Files           </span>3\n  <span class=\"dim\">Directories     </span>1\n\n<span class=\"bold\">Project</span>\n  <span class=\"dim\">Language        </span>C/C++\n  <span class=\"dim\">Version         </span>0.2.0\n  <span class=\"dim\">Manifest        </span>CMakeLists.txt\n\n<span class=\"bold\">Git</span>\n  <span class=\"dim\">Branch          </span>master\n  <span class=\"dim\">Remote          </span>none\n  <span class=\"dim\">Commits         </span>9\n  <span class=\"dim\">Last commit     </span>02a5216 Fill the cells with one candidate  <span class=\"dim\">(16 hours ago)</span>\n  <span class=\"dim\">Working tree    </span><span class=\"green\">clean</span>",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t dev",
+    "out": "<span class=\"bold\">dev-blog</span> <span class=\"dim\">#4</span>\n<span class=\"dim\">----------------------------</span>\n\n<span class=\"bold\">Tracking</span>\n  <span class=\"dim\">ID              </span>4\n  <span class=\"dim\">TID             </span>1\n  <span class=\"dim\">Status          </span>review\n  <span class=\"dim\">Last touched    </span>2026-12-30 15:58:11  <span class=\"dim\">(2h ago)</span>\n  <span class=\"dim\">Last used       </span>2026-12-30 17:58:21  <span class=\"dim\">(now)</span>\n  <span class=\"dim\">Uses            </span>2\n  <span class=\"dim\">First seen      </span>2026-12-30 17:58:12  <span class=\"dim\">(now)</span>\n\n<span class=\"bold\">Location</span>\n  <span class=\"dim\">Path            </span>/home/me/projects/web/dev-blog\n  <span class=\"dim\">Exists          </span><span class=\"green\">yes</span>\n  <span class=\"dim\">Size            </span>8.1 KiB\n  <span class=\"dim\">Files           </span>3\n  <span class=\"dim\">Directories     </span>1\n\n<span class=\"bold\">Project</span>\n  <span class=\"dim\">Language        </span>JavaScript\n  <span class=\"dim\">Version         </span>2.4.0\n  <span class=\"dim\">Package         </span>dev-blog\n  <span class=\"dim\">Manifest        </span>package.json\n\n<span class=\"bold\">Git</span>\n  <span class=\"dim\">Branch          </span>master\n  <span class=\"dim\">Remote          </span>none\n  <span class=\"dim\">Commits         </span>48\n  <span class=\"dim\">Last commit     </span>6f6fd49 Post about the flood fill  <span class=\"dim\">(2 hours ago)</span>\n  <span class=\"dim\">Working tree    </span><span class=\"green\">clean</span>\n\n<span class=\"bold\">Todos</span>\n  <span class=\"dim\">#4              </span>back up the blog",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t td 1",
+    "out": "<span class=\"bold\">write the changelog</span> <span class=\"dim\">#1</span>\n<span class=\"dim\">---------------------------------------</span>\n  <span class=\"dim\">ID            </span>1\n  <span class=\"dim\">TID           </span>1\n  <span class=\"dim\">Status        </span><span class=\"yellow\">todo</span>\n  <span class=\"dim\">Created       </span>2026-12-30 17:58:13  <span class=\"dim\">(now)</span>\n  <span class=\"dim\">Updated       </span>2026-12-30 17:58:13  <span class=\"dim\">(now)</span>\n\n<span class=\"bold\">Projects</span>\n  <span class=\"dim\">#8            </span><span class=\"cyan\">weather-api</span>\n\n<span class=\"bold\">Note</span>\n  <span class=\"dim\">for </span><span class=\"cyan\">weather-api#8:-</span>",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t td 1 note by friday",
+    "out": "edited <span class=\"dim\">1</span> | <span class=\"dim\">1</span> | <span class=\"bold\">write the changelog</span> | <span class=\"dim\">now</span>\n  note: <span class=\"dim\">for </span><span class=\"cyan\">weather-api#8:-</span> -&gt; by friday",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t td 1 n for @dev-blog and @bogus",
+    "out": "edited <span class=\"dim\">1</span> | <span class=\"dim\">1</span> | <span class=\"bold\">write the changelog</span> | <span class=\"dim\">now</span>\n  note: <span class=\"dim\">by friday</span> -&gt; for dev-blog#4:1 and @bogus",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t td 2 note",
+    "out": "edited <span class=\"dim\">-</span> | <span class=\"dim\">2</span> | <span class=\"dim\">profile the flood fill</span> | <span class=\"cyan\">done</span> | <span class=\"dim\">now</span>\n  note: <span class=\"dim\">pixel-editor#6:-, 4k canvas</span> -&gt; \"\"",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t td 1 done",
+    "out": "edited <span class=\"dim\">1</span> | <span class=\"dim\">1</span> | <span class=\"dim\">write the changelog</span> | <span class=\"cyan\">done</span> | <span class=\"dim\">now</span>\n  status: <span class=\"dim\">todo</span> -&gt; done",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t td ls blog",
+    "out": "<span class=\"bold\">TID | ID | NAME                | STATUS | CREATED | NOTE</span>\n<span class=\"dim\">--- | -- | ------------------- | ------ | ------- | ---------------------------</span>\n<span class=\"dim\">1  </span> | <span class=\"dim\">1 </span> | <span class=\"dim\">write the changelog</span> | <span class=\"cyan\">done  </span> | <span class=\"dim\">now    </span> | <span class=\"dim\">for dev-blog#4:1 and @bogus</span>\n<span class=\"dim\">2  </span> | <span class=\"dim\">4 </span> | <span class=\"bold\">back up the blog   </span> | doing  | <span class=\"dim\">now    </span> | <span class=\"dim\">dev-blog#4:1</span>",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t td add x n y",
+    "out": "added <span class=\"dim\">6</span> | <span class=\"dim\">6</span> | <span class=\"bold\">x</span> | <span class=\"dim\">now</span>",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t td 1 reopen",
+    "out": "edited <span class=\"dim\">1</span> | <span class=\"dim\">1</span> | <span class=\"bold\">write the changelog</span> | <span class=\"dim\">now</span>\n  status: <span class=\"dim\">done</span> -&gt; todo",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t pix we",
+    "out": "<span class=\"dim\">1</span> | <span class=\"dim\">8</span> | <span class=\"bold\">weather-api </span> | <span class=\"cyan\">done  </span> | <span class=\"dim\">7m ago </span>\n<span class=\"dim\">2</span> | <span class=\"dim\">6</span> | <span class=\"bold\">pixel-editor</span> | review | <span class=\"dim\">40m ago</span> | <span class=\"dim\">slow on big canvases</span>",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t rust",
+    "out": "[ERROR] multiple projects match 'rust':\n  <span class=\"bold\">ID | TID | NAME         | STATUS | LAST TOUCHED | NOTE</span>\n  <span class=\"dim\">-- | --- | ------------ | ------ | ------------ | --------------------</span>\n  <span class=\"dim\">5 </span> | <span class=\"dim\">1  </span> | <span class=\"bold\">chess-engine</span> | <span class=\"blue\">paused</span> | <span class=\"dim\">4d ago      </span> | <span class=\"dim\">stuck on en passant</span>\n  <span class=\"dim\">6 </span> | <span class=\"dim\">2  </span> | <span class=\"bold\">pixel-editor</span> | review | <span class=\"dim\">40m ago     </span> | <span class=\"dim\">slow on big canvases</span>\n        pick a row with :1, :2, or an ID with i:&lt;id&gt;",
+    "code": 1
+  },
+  {
+    "columns": 100,
+    "command": "t 2 st active",
+    "out": "[ERROR] '2' is both an ID and a TID:\n  <span class=\"bold\">ID | TID | NAME          | STATUS | LAST TOUCHED | NOTE</span>\n  <span class=\"dim\">-- | --- | ------------- | ------ | ------------ | --------------------</span>\n  <span class=\"dim\">2 </span> | <span class=\"dim\">-  </span> | <span class=\"bold\">sudoku-solver</span> | <span class=\"yellow\">todo  </span> | <span class=\"dim\">16h ago     </span>\n  <span class=\"dim\">6 </span> | <span class=\"dim\">2  </span> | <span class=\"bold\">pixel-editor </span> | review | <span class=\"dim\">40m ago     </span> | <span class=\"dim\">slow on big canvases</span>\n        use i:2 for the ID or t:2 for the TID\n<span class=\"dim\">        status did nothing</span>",
+    "code": 1
+  },
+  {
+    "columns": 100,
+    "command": "t s:nope",
+    "out": "[ERROR] no project has the status 'nope'\n        known statuses: blocked, done, paused, planned, review, todo",
+    "code": 1
+  },
+  {
+    "columns": 100,
+    "command": "t rm we",
+    "out": "removed <span class=\"dim\">-</span> | <span class=\"dim\">8</span> | <span class=\"bold\">weather-api</span> | <span class=\"cyan\">done</span> | <span class=\"dim\">7m ago</span>",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t pix",
+    "out": "<span class=\"bold\">pixel-editor</span> <span class=\"dim\">#6</span>\n<span class=\"dim\">--------------------------------</span>\n\n<span class=\"bold\">Tracking</span>\n  <span class=\"dim\">ID              </span>6\n  <span class=\"dim\">TID             </span>1\n  <span class=\"dim\">Status          </span>review\n  <span class=\"dim\">Last touched    </span>2026-12-30 17:18:11  <span class=\"dim\">(40m ago)</span>\n  <span class=\"dim\">Last used       </span>2026-12-30 17:58:22  <span class=\"dim\">(now)</span>\n  <span class=\"dim\">Uses            </span>7\n  <span class=\"dim\">First seen      </span>2026-12-30 17:58:12  <span class=\"dim\">(now)</span>\n\n<span class=\"bold\">Location</span>\n  <span class=\"dim\">Path            </span>/home/me/projects/rust/pixel-editor\n  <span class=\"dim\">Exists          </span><span class=\"green\">yes</span>\n  <span class=\"dim\">Size            </span>21.2 KiB\n  <span class=\"dim\">Files           </span>3\n  <span class=\"dim\">Directories     </span>2\n\n<span class=\"bold\">Project</span>\n  <span class=\"dim\">Language        </span>Rust\n  <span class=\"dim\">Version         </span>0.3.1\n  <span class=\"dim\">Package         </span>pixel-editor\n  <span class=\"dim\">Manifest        </span>Cargo.toml\n\n<span class=\"bold\">Git</span>\n  <span class=\"dim\">Branch          </span>master\n  <span class=\"dim\">Remote          </span>none\n  <span class=\"dim\">Commits         </span>27\n  <span class=\"dim\">Last commit     </span>1fc788c Fill by scanline  <span class=\"dim\">(40 minutes ago)</span>\n  <span class=\"dim\">Working tree    </span><span class=\"yellow\">1 modified</span>\n\n<span class=\"bold\">Todos</span>\n  <span class=\"dim\">#5              </span><span class=\"yellow\">write the release notes</span>\n\n<span class=\"bold\">Note</span>\n  <span class=\"dim\">slow on big canvases</span>",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t undo",
+    "out": "undone, 8 projects tracked\n  <span class=\"dim\">1 added, 1 changed back</span>\n  <span class=\"dim\">undo again to put it back</span>",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t st s:review active",
+    "out": "edited 2 projects\n  <span class=\"dim\">1</span> | <span class=\"dim\">6</span> | <span class=\"bold\">pixel-editor</span> | <span class=\"green\">active</span> | <span class=\"dim\">40m ago</span> | <span class=\"dim\">slow on big canvases</span>\n  <span class=\"dim\">-</span> | <span class=\"dim\">4</span> | <span class=\"bold\">dev-blog    </span> | <span class=\"green\">active</span> | <span class=\"dim\">2h ago </span>",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t undo",
+    "out": "undone, 8 projects tracked\n  <span class=\"dim\">2 changed back</span>\n  <span class=\"dim\">undo again to put it back</span>",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t td s:todo",
+    "out": "<span class=\"dim\">1</span> | <span class=\"dim\">1</span> | <span class=\"bold\">write the changelog    </span> | <span class=\"dim\">now</span> | <span class=\"dim\">for dev-blog#4:- and @bogus</span>\n<span class=\"dim\">2</span> | <span class=\"dim\">5</span> | <span class=\"bold\">write the release notes</span> | <span class=\"dim\">now</span> | <span class=\"dim\">pixel-editor#6:1</span>\n<span class=\"dim\">3</span> | <span class=\"dim\">6</span> | <span class=\"bold\">x                      </span> | <span class=\"dim\">now</span> | <span class=\"dim\">y</span>",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t td 1 2",
+    "out": "[ERROR] '2' is both an ID and a TID:\n  <span class=\"bold\">ID | TID | NAME                    | STATUS | CREATED</span>\n  <span class=\"dim\">-- | --- | ----------------------- | ------ | -------</span>\n  <span class=\"dim\">2 </span> | <span class=\"dim\">-  </span> | <span class=\"dim\">profile the flood fill </span> | <span class=\"cyan\">done  </span> | <span class=\"dim\">now    </span>\n  <span class=\"dim\">5 </span> | <span class=\"dim\">2  </span> | <span class=\"bold\">write the release notes</span> |        | <span class=\"dim\">now    </span>\n        use i:2 for the ID or t:2 for the TID\n<span class=\"bold\">write the changelog</span> <span class=\"dim\">#1</span>\n<span class=\"dim\">---------------------------------------</span>\n  <span class=\"dim\">ID            </span>1\n  <span class=\"dim\">TID           </span>1\n  <span class=\"dim\">Status        </span><span class=\"yellow\">todo</span>\n  <span class=\"dim\">Created       </span>2026-12-30 17:58:13  <span class=\"dim\">(now)</span>\n  <span class=\"dim\">Updated       </span>2026-12-30 17:58:22  <span class=\"dim\">(now)</span>\n\n<span class=\"bold\">Projects</span>\n  <span class=\"dim\">#4            </span>dev-blog\n\n<span class=\"bold\">Note</span>\n  <span class=\"dim\">for dev-blog#4:- and @bogus</span>",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t ls api | cat",
+    "out": "TID | ID | NAME        | STATUS | LAST TOUCHED\n--- | -- | ----------- | ------ | ------------\n1   | 8  | weather-api | done   | 7m ago",
+    "code": 0
+  },
+  {
+    "columns": 100,
+    "command": "t rm s:active",
+    "out": "[ERROR] no project has the status 'active'\n        known statuses: blocked, done, paused, planned, review, todo\n<span class=\"dim\">        remove did nothing</span>",
+    "code": 1
+  }
+]

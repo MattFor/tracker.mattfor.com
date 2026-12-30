@@ -22,38 +22,37 @@
         const frame = document.querySelector('iframe');
         if (frame.contentDocument?.readyState !== 'complete' || frame.contentWindow.location.pathname !== '/') await new Promise((done) => (frame.onload = done));
         const page = frame.contentWindow;
-        await page.document.fonts.ready;
         const at = (query) => page.document.querySelector(query);
-        const key = (name) => () => (page.document.activeElement?.closest('.term') ?? at('.tree')).dispatchEvent(new page.KeyboardEvent('keydown', { key: name, bubbles: true, cancelable: true }));
-        const type = (text) => () => {
-            const input = at('.ask input');
-            input.value = text;
-            input.dispatchEvent(new page.Event('input'));
-        };
-        const word = 'cache the forecast';
-        const steps = [
-            [1000, () => at('[data-key="p"]').click()],
-            [1700, () => [...page.document.querySelectorAll('.ask button')].find((button) => button.textContent === 'review').click()],
-            [2500, key('ArrowUp')],
-            [2700, key('ArrowUp')],
-            [2900, key('ArrowUp')],
-            [3300, () => at('[data-key="n"]').click()],
-            ...[...word].map((_, n) => [3700 + n * 60, type(word.slice(0, n + 1))]),
-            [5200, () => at('.ask').requestSubmit()],
-            [6200, () => at('[data-key="Tab"]').click()]
+        while (at('.prompt').hidden) await new Promise((done) => setTimeout(done, 50));
+        const key = (name) => () => at('.tree').dispatchEvent(new page.KeyboardEvent('keydown', { key: name, bubbles: true, cancelable: true }));
+        /** The letters of a line, one after the other, and then Enter. */
+        const line = (start, form, text) => [
+            ...[...text].map((_, n) => [start + n * 70, () => (at(`${form} input`).value = text.slice(0, n + 1))]),
+            [start + text.length * 70 + 350, () => at(form).requestSubmit()]
         ];
-        const stops = [...page.document.querySelectorAll('.step')].map((step) => step.offsetTop - 40);
+        const steps = [
+            [500, () => at('.prompt input').focus()],
+            ...line(900, '.prompt', 't ls'),
+            ...line(3000, '.prompt', 't undo'),
+            ...line(4800, '.prompt', 't rust st done'),
+            ...line(7400, '.prompt', 't'),
+            [8600, key('p')],
+            [9200, () => [...page.document.querySelectorAll('.ask button')].find((button) => button.textContent === 'review').click()],
+            [10000, key('n')],
+            ...line(10300, '.ask', 'cache the forecast'),
+            [12900, key('q')],
+            ...line(13300, '.prompt', 't td')
+        ];
+        const stops = ['#shell', '#agents', '#man'].map((id) => at(id).offsetTop);
         const ease = (part) => part * part * (3 - 2 * part);
-        const FROM = 7800;
-        const EACH = 1300;
-        window.duration = FROM + stops.length * EACH;
+        const FROM = 15600;
+        const EACH = 1900;
+        window.duration = FROM + (stops.length - 1) * EACH;
         window.seek = (ms) => {
             while (steps.length && steps[0][0] <= ms) steps.shift()[1]();
             const n = Math.floor((ms - FROM) / EACH);
-            if (n < 0) return;
-            const end = page.document.documentElement.scrollHeight - page.innerHeight;
-            const [from, to] = [n ? stops[n - 1] : 0, stops[Math.min(n, stops.length - 1)]].map((y) => Math.min(y, end));
-            page.scrollTo(0, from + (to - from) * ease(Math.min(1, ((ms - FROM) % EACH) / 700)));
+            if (n < 0 || n > stops.length - 2) return;
+            page.scrollTo(0, stops[n] + (stops[n + 1] - stops[n]) * ease(Math.min(1, ((ms - FROM) % EACH) / 700)));
         };
     </script>
 </html>
