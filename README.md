@@ -45,4 +45,4 @@ TRACKER=~/simple-project-tracker python3 share/build.py   # run the commands of 
 
 MIT, see [LICENSE](LICENSE). By [MattFor](https://github.com/MattFor).
 
-The typeface is [Iosevka](https://github.com/be5invis/Iosevka) by Belleve Invis, under the [SIL Open Font License](site/font/LICENSE.txt).
+The typeface is [Iosevka](https://github.com/be5invis/Iosevka) by [Belleve Invis](https://github.com/be5invis), under the [SIL Open Font License](site/font/LICENSE.txt).
